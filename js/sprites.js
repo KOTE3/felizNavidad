@@ -34,141 +34,112 @@ export function voltear(sprite) {
   return lienzo;
 }
 
-// Paleta provisional de la protagonista. Se ajustará con la referencia
-// fotográfica (color de pelo, tono de piel y ropa).
+// Paleta de la protagonista tomada de la referencia fotográfica: cabello
+// largo castaño oscuro con puntas acarameladas, piel clara y ropa clara.
+// El gorro usa un rosado más intenso que la bufanda para que ambos se
+// distingan a tamaño reducido.
 const PALETA_PROTAGONISTA = {
-  w: '#ffffff', // pompón del gorro
-  k: '#d6283a', // gorro
-  K: '#a51c2c', // borde del gorro
-  h: '#5a3825', // pelo
-  H: '#3f2618', // sombra del pelo
-  s: '#f2c9a0', // piel
-  e: '#2b1d14', // ojos
-  m: '#e58a8a', // mejillas
-  r: '#f4f1e6', // bufanda
-  c: '#2f6fb3', // abrigo
-  C: '#22528a', // sombra del abrigo
-  p: '#3a2f4a', // pantalón
-  b: '#4a2f22', // botas
+  w: '#fff5f8', // pompón
+  k: '#d94a86', // gorro
+  K: '#b5336a', // doblez del gorro
+  h: '#4a2e1f', // cabello
+  l: '#8a5a33', // transición hacia las puntas
+  L: '#c48f58', // puntas color miel
+  s: '#f3d3b8', // piel
+  y: '#3a2419', // cejas
+  e: '#2a1a12', // ojos
+  m: '#efa6a3', // mejillas
+  o: '#b85560', // sonrisa
+  r: '#ef7fa2', // bufanda
+  R: '#d25f86', // pliegue de la bufanda
+  c: '#f4efe6', // abrigo
+  C: '#d8cfc2', // sombra del abrigo
+  p: '#4a5f8a', // pantalón
+  b: '#6b4430', // botas
 };
 
-// Cuadros de 10 x 15 píxeles. El índice 0 es la pose quieta y el 1 el paso.
-const FRENTE = [
-  [
-    '....ww....',
-    '...KkkK...',
-    '..kkkkkk..',
-    '.KKKKKKKK.',
-    '.hssssssh.',
-    '.hsesseshH',
-    '.hmssssmhH',
-    'hhhrrrrhhH',
-    'hHrrrrrrHH',
-    'h.cccccc.H',
-    '.scCccCcs.',
-    '..cCccCc..',
-    '..cccccc..',
-    '...p..p...',
-    '...b..b...',
-  ],
-  [
-    '....ww....',
-    '...KkkK...',
-    '..kkkkkk..',
-    '.KKKKKKKK.',
-    '.hssssssh.',
-    '.hsesseshH',
-    '.hmssssmhH',
-    'hhhrrrrhhH',
-    'hHrrrrrrHH',
-    'h.cccccc.H',
-    '.scCccCcs.',
-    '..cCccCc..',
-    '..cccccc..',
-    '..p....p..',
-    '..b....bb.',
-  ],
-];
+// Cuadros de 12 x 19 píxeles. El índice 0 es la pose quieta y el 1 el paso;
+// solo cambian las dos últimas filas (piernas).
+function conPaso(cuerpo, quieto, paso) {
+  return [[...cuerpo, ...quieto], [...cuerpo, ...paso]];
+}
 
-const ESPALDA = [
+// Los ojos ocupan dos píxeles de alto para que se lean como ojos y no como
+// puntos sueltos; la sonrisa es una curva cerrada de dos filas.
+const FRENTE = conPaso(
   [
-    '....ww....',
-    '...KkkK...',
-    '..kkkkkk..',
-    '.KKKKKKKK.',
-    '.hhhhhhhh.',
-    '.hHhhhhHh.',
-    '.hhhhhhhh.',
-    'hhhhhhhhhh',
-    'hHhhhhhhHh',
-    'hHcccccchH',
-    '.sHccccHs.',
-    '..cCccCc..',
-    '..cccccc..',
-    '...p..p...',
-    '...b..b...',
+    '.....ww.....',
+    '....wwww....',
+    '...kkkkkk...',
+    '.kkkkkkkkkk.',
+    '.KKKKKKKKKK.',
+    '.hsyyssyysh.',
+    '.hssssssssh.',
+    'hhssessesshh',
+    'hhsmessemshh',
+    'hhssossosshh',
+    'hhhssoosshhh',
+    'hhhrrrrrrhhh',
+    'hhRrrrrrrRhh',
+    'hlcccRcccclh',
+    'llcccRccccll',
+    'LsccccccccsL',
+    '.LccCccCccL.',
   ],
-  [
-    '....ww....',
-    '...KkkK...',
-    '..kkkkkk..',
-    '.KKKKKKKK.',
-    '.hhhhhhhh.',
-    '.hHhhhhHh.',
-    '.hhhhhhhh.',
-    'hhhhhhhhhh',
-    'hHhhhhhhHh',
-    'hHcccccchH',
-    '.sHccccHs.',
-    '..cCccCc..',
-    '..cccccc..',
-    '..p....p..',
-    '.bb....b..',
-  ],
-];
+  ['...pp..pp...', '...bb..bb...'],
+  ['...pp...pp..', '..bb....bb..'],
+);
 
-const LADO = [
+const ESPALDA = conPaso(
   [
-    '...ww.....',
-    '..KkkK....',
-    '.kkkkkk...',
-    'KKKKKKKK..',
-    '.hhhssss..',
-    '.hhhsses..',
-    'HhhhssmS..',
-    'Hhhhrrr...',
-    'HHhrrrrr..',
-    'HH.cccc...',
-    'H..cCccs..',
-    '...cCcc...',
-    '...cccc...',
-    '...p.p....',
-    '...b.bb...',
+    '.....ww.....',
+    '....wwww....',
+    '...kkkkkk...',
+    '.kkkkkkkkkk.',
+    '.KKKKKKKKKK.',
+    '.hhhhhhhhhh.',
+    'hhhhhhhhhhhh',
+    'hhhhhhhhhhhh',
+    'hhhhhhhhhhhh',
+    'hhhhhhhhhhhh',
+    'hRrhhhhhhrRh',
+    'hchhhhhhhhch',
+    'lchhlhhlhhcl',
+    'lchlhhlhhlcl',
+    'scLlLlLlLlcs',
+    '.ccLlLLlLcc.',
+    '..cccccccc..',
   ],
-  [
-    '...ww.....',
-    '..KkkK....',
-    '.kkkkkk...',
-    'KKKKKKKK..',
-    '.hhhssss..',
-    '.hhhsses..',
-    'HhhhssmS..',
-    'Hhhhrrr...',
-    'HHhrrrrr..',
-    'HH.cccc...',
-    'H..cCccs..',
-    '...cCcc...',
-    '...cccc...',
-    '..p...p...',
-    '.bb...bb..',
-  ],
-];
+  ['...pp..pp...', '...bb..bb...'],
+  ['..pp...pp...', '..bb....bb..'],
+);
 
-// 'S' en la vista lateral es un píxel de piel para la nariz.
-const PALETA_LADO = { ...PALETA_PROTAGONISTA, S: '#f2c9a0' };
+const LADO = conPaso(
+  [
+    '....ww......',
+    '...wwww.....',
+    '..kkkkkk....',
+    '.kkkkkkkk...',
+    'KKKKKKKKKK..',
+    '.hhhhhhyys..',
+    'hhhhhhsssss.',
+    'hhhhhhssess.',
+    'hhhhhhsmess.',
+    'hhhhhhsssos.',
+    'hhhhhhhsss..',
+    'hhhhhrrrrr..',
+    'hhhhRrrrr...',
+    'lhhhccRcc...',
+    'llhhccRccc..',
+    'LlLlcccccs..',
+    '.LLccCccc...',
+  ],
+  ['....pp.pp...', '....bb.bb...'],
+  ['...pp...pp..', '..bb....bb..'],
+);
 
 export function crearProtagonista() {
-  const lado = LADO.map((f) => crearSprite(f, PALETA_LADO));
+  const lado = LADO.map((f) => crearSprite(f, PALETA_PROTAGONISTA));
   return {
     abajo: FRENTE.map((f) => crearSprite(f, PALETA_PROTAGONISTA)),
     arriba: ESPALDA.map((f) => crearSprite(f, PALETA_PROTAGONISTA)),

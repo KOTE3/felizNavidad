@@ -229,25 +229,28 @@ export function dibujarCasa(p, c, t) {
     brillo(p, vx + 4, vy + 4, 13, '255,190,90', 0.22 * parpadeo);
   });
 
-  // Puerta con corona navideña.
-  const dx = cx - 4;
-  const dy = y + h - 13;
+  // Puerta con corona navideña. Su tamaño acompaña al de la protagonista
+  // (18 px de alto) para que la escala de la casa resulte creíble.
+  const dw = 10;
+  const dh = 17;
+  const dx = cx - 5;
+  const dy = y + h - dh;
   p.fillStyle = '#3d2418';
-  p.fillRect(dx - 1, dy - 1, 10, 14);
+  p.fillRect(dx - 1, dy - 1, dw + 2, dh + 1);
   p.fillStyle = c.puerta;
-  p.fillRect(dx, dy, 8, 13);
+  p.fillRect(dx, dy, dw, dh);
   p.fillStyle = 'rgba(0,0,0,0.18)';
-  p.fillRect(dx + 1, dy + 2, 6, 4);
-  p.fillRect(dx + 1, dy + 7, 6, 4);
+  p.fillRect(dx + 2, dy + 2, dw - 4, 5);
+  p.fillRect(dx + 2, dy + 9, dw - 4, 6);
   p.fillStyle = '#ffd23f';
-  p.fillRect(dx + 6, dy + 7, 1, 1);
-  circulo(p, cx, dy - 4, 3, '#2e8b4a');
-  p.fillStyle = c.pared;
-  p.fillRect(cx - 1, dy - 5, 2, 2);
+  p.fillRect(dx + dw - 2, dy + 9, 1, 1);
+  circulo(p, cx, dy + 5, 3, '#2e8b4a');
+  p.fillStyle = c.puerta;
+  p.fillRect(cx - 1, dy + 4, 2, 2);
   p.fillStyle = '#e03a3a';
-  p.fillRect(cx - 1, dy - 1, 3, 2);
+  p.fillRect(cx - 1, dy + 8, 3, 2);
   p.fillStyle = '#9aa9c2';
-  p.fillRect(dx - 2, y + h, 12, 2);
+  p.fillRect(dx - 2, y + h, dw + 4, 2);
 
   // Guirnalda de luces bajo el alero.
   const fase = Math.floor(t * 2.2);
