@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1230">
+  <title>Una Navidad con todos</title>
+  <meta name="description" content="Juego navideño en pixel art para celular: un pueblo nevado con tres casas familiares que se visitan resolviendo caminos de rompecabezas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <main id="juego">
+    <canvas id="lienzo" aria-label="Pueblo nevado con tres casas"></canvas>
+
+    <div id="hud">
+      <span id="contador">Casas visitadas: 0 de 3</span>
+      <button id="reiniciar" type="button" aria-label="Reiniciar progreso">↺</button>
+    </div>
+
+    <p id="pista">Toca una casa para ir</p>
+
+    <section id="portada">
+      <div class="tarjeta">
+        <h1>Una Navidad con todos</h1>
+        <p>Un pueblito nevado, tres casas y mucha gente que te quiere.</p>
+        <button id="empezar" type="button">Empezar</button>
+        <small>Versión de prueba</small>
+      </div>
+    </section>
+  </main>
+
+  <div id="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo" hidden>
+    <div class="tarjeta">
+      <h2 id="dlg-titulo"></h2>
+      <p>Aquí te esperan:</p>
+      <ul id="dlg-miembros"></ul>
+      <p class="nota">El camino con rompecabezas para llegar a esta casa está en construcción.</p>
+      <div class="acciones">
+        <button id="dlg-volver" type="button">Volver a la plaza</button>
+        <button id="dlg-quedarse" class="secundario" type="button">Quedarme aquí</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
