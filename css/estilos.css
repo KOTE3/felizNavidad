@@ -63,12 +63,11 @@ button {
   left: 8px;
   right: 8px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   pointer-events: none;
 }
 
-#contador,
 #pista {
   background: rgba(14, 20, 44, 0.8);
   border: 2px solid rgba(255, 244, 224, 0.25);

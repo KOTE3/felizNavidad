@@ -16,7 +16,7 @@ Luego abrir `http://localhost:5173`.
 
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Estructura de la página e interfaz (portada, contador, diálogos). |
+| `index.html` | Estructura de la página e interfaz (portada, pista, diálogos). |
 | `css/estilos.css` | Estilos de la interfaz. |
 | `js/datos.js` | Casas, familias, caminos y decoración. Aquí se editan nombres y textos. |
 | `js/sprites.js` | Sprites en pixel art definidos como mapas de caracteres. |

@@ -1,5 +1,5 @@
 // Punto de entrada: configuración del lienzo, ciclo de juego, entrada táctil
-// e interfaz (portada, contador y diálogos).
+// e interfaz (portada, pista y diálogos).
 
 import { ANCHO, ALTO, PLAZA, CASAS } from './datos.js';
 import { crearProtagonista } from './sprites.js';
@@ -24,8 +24,6 @@ bajo.width = ANCHO;
 bajo.height = ALTO;
 const p = bajo.getContext('2d');
 
-let escala = 1;
-
 function ajustarTamano() {
   const ratio = Math.min(window.innerWidth / ANCHO, window.innerHeight / ALTO);
   const anchoCss = Math.floor(ANCHO * ratio);
@@ -35,7 +33,6 @@ function ajustarTamano() {
   const dpr = Math.min(window.devicePixelRatio || 1, 3);
   lienzo.width = Math.round(anchoCss * dpr);
   lienzo.height = Math.round(altoCss * dpr);
-  escala = lienzo.width / ANCHO;
 }
 
 window.addEventListener('resize', ajustarTamano);
@@ -119,7 +116,6 @@ function llegar() {
     pj.dir = 'arriba';
     visitadas.add(casa.id);
     guardarProgreso();
-    actualizarContador();
     abrirDialogo(casa);
   }
   pj.destino = null;
@@ -189,38 +185,6 @@ function dibujarEscena(t) {
   nevada.dibujar(p);
 }
 
-// Las etiquetas se dibujan sobre el lienzo final a resolución completa para
-// que el texto se lea nítido en pantallas de alta densidad.
-function dibujarEtiquetas(t) {
-  g.setTransform(escala, 0, 0, escala, 0, 0);
-  g.font = '600 7px "Pixelify Sans", monospace';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-
-  CASAS.forEach((c) => {
-    const visitada = visitadas.has(c.id);
-    const texto = visitada ? `♥ ${c.etiqueta}` : c.etiqueta;
-    const cx = c.x + c.w / 2;
-    const flota = pj.destino === c ? Math.sin(t * 6) * 1.2 : 0;
-    const cy = c.y - altoTecho(c) - 6 + flota;
-    const ancho = g.measureText(texto).width + 8;
-
-    g.fillStyle = 'rgba(14,20,44,0.78)';
-    g.beginPath();
-    g.roundRect(cx - ancho / 2, cy - 5.5, ancho, 11, 3);
-    g.fill();
-    if (pj.destino === c) {
-      g.strokeStyle = '#ffd23f';
-      g.lineWidth = 0.8;
-      g.stroke();
-    }
-    g.fillStyle = visitada ? '#ffd6dc' : '#fff4e0';
-    g.fillText(texto, cx, cy + 0.5);
-  });
-
-  g.setTransform(1, 0, 0, 1, 0, 0);
-}
-
 // --- Ciclo principal ---------------------------------------------------------------
 
 let anterior = performance.now();
@@ -238,7 +202,6 @@ function ciclo(ahora) {
   g.imageSmoothingEnabled = false;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.drawImage(bajo, 0, 0, lienzo.width, lienzo.height);
-  dibujarEtiquetas(t);
 
   requestAnimationFrame(ciclo);
 }
@@ -281,12 +244,7 @@ const portada = document.getElementById('portada');
 const dialogo = document.getElementById('dialogo');
 const dlgTitulo = document.getElementById('dlg-titulo');
 const dlgMiembros = document.getElementById('dlg-miembros');
-const contador = document.getElementById('contador');
 const pista = document.getElementById('pista');
-
-function actualizarContador() {
-  contador.textContent = `Casas visitadas: ${visitadas.size} de ${CASAS.length}`;
-}
 
 function actualizarPista() {
   if (pj.ruta.length) {
@@ -331,7 +289,6 @@ document.getElementById('dlg-quedarse').addEventListener('click', cerrarDialogo)
 document.getElementById('reiniciar').addEventListener('click', () => {
   visitadas.clear();
   guardarProgreso();
-  actualizarContador();
   actualizarPista();
 });
 
@@ -339,5 +296,4 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !dialogo.hidden) cerrarDialogo();
 });
 
-actualizarContador();
 actualizarPista();
