@@ -24,13 +24,16 @@ Luego abrir `http://localhost:5173`.
 | `js/main.js` | Ciclo de juego, escenas, movimiento del personaje, entrada táctil e interfaz. |
 | `js/rompecabezas/luces.js` | Rompecabezas «Enciende el camino»: girar tramos de guirnalda hasta conectar el enchufe con la casa. |
 | `js/rompecabezas/hielo.js` | Rompecabezas «Camino de hielo»: deslizarse sobre un lago congelado hasta detenerse en la puerta. |
+| `js/rompecabezas/regalos.js` | Rompecabezas «Abre paso»: arrastrar cajas de regalo para liberar el paso del trineo. |
+| `js/rompecabezas/regalos-logica.js` | Reglas y solucionador (búsqueda en anchura) del rompecabezas de regalos; sin dependencias del navegador. |
+| `js/rompecabezas/regalos-niveles.js` | Niveles del rompecabezas de regalos, validados con el solucionador. |
 
 ## Estado
 
 - [x] Pueblo con tres casas y personaje que camina al tocar.
 - [x] Rompecabezas de luces (casa de la familia de mamá).
 - [x] Rompecabezas de hielo (casa de la familia de papá).
-- [ ] Rompecabezas de regalos deslizantes (casa del novio).
+- [x] Rompecabezas de regalos deslizantes (casa del novio).
 - [ ] Interiores de las casas con mensajes.
 - [ ] Mensaje final.
 - [ ] Publicación en GitHub Pages.

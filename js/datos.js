@@ -57,6 +57,9 @@ export const CASAS = [
     puerta: '#6b3f2a',
     miembros: ['Tu novio', 'Mamá de tu novio'],
     camino: [PLAZA, { x: 90, y: 118 }],
+    // Los niveles se eligen al azar dentro de cada grupo de dificultad
+    // (ver js/rompecabezas/regalos-niveles.js).
+    rompecabezas: { tipo: 'regalos', niveles: [{ grupo: 'facil' }, { grupo: 'dificil' }] },
   },
 ];
 

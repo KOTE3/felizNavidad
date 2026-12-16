@@ -9,6 +9,7 @@ import {
 } from './pueblo.js';
 import { crearRompecabezasLuces } from './rompecabezas/luces.js';
 import { crearRompecabezasHielo } from './rompecabezas/hielo.js';
+import { crearRompecabezasRegalos } from './rompecabezas/regalos.js';
 
 const VELOCIDAD = 40; // píxeles lógicos por segundo
 const CLAVE_PROGRESO = 'navidad-casas-visitadas';
@@ -278,6 +279,8 @@ lienzo.addEventListener('pointerdown', (e) => {
     // gesto fue un toque o un deslizamiento.
     inicioGesto = { x, y };
     lienzo.setPointerCapture?.(e.pointerId);
+    // Los rompecabezas de arrastre siguen el dedo desde el primer contacto.
+    rompecabezas.presionar?.(x, y);
     return;
   }
   const casa = casaEn(x, y);
@@ -295,7 +298,10 @@ lienzo.addEventListener('pointerup', (e) => {
   const dy = y - inicioGesto.y;
   const origen = inicioGesto;
   inicioGesto = null;
-  if (rompecabezas.deslizar && Math.hypot(dx, dy) >= UMBRAL_DESLIZ) {
+  if (rompecabezas.soltar) {
+    rompecabezas.arrastrar(x, y);
+    rompecabezas.soltar();
+  } else if (rompecabezas.deslizar && Math.hypot(dx, dy) >= UMBRAL_DESLIZ) {
     if (Math.abs(dx) > Math.abs(dy)) rompecabezas.deslizar(dx > 0 ? 'derecha' : 'izquierda');
     else rompecabezas.deslizar(dy > 0 ? 'abajo' : 'arriba');
   } else {
@@ -303,8 +309,15 @@ lienzo.addEventListener('pointerup', (e) => {
   }
 });
 
+lienzo.addEventListener('pointermove', (e) => {
+  if (escena !== 'rompecabezas' || !inicioGesto || !rompecabezas.arrastrar) return;
+  const { x, y } = aCoordenadasLogicas(e);
+  rompecabezas.arrastrar(x, y);
+});
+
 lienzo.addEventListener('pointercancel', () => {
   inicioGesto = null;
+  rompecabezas?.soltar?.();
 });
 
 // --- Interfaz ----------------------------------------------------------------
@@ -325,6 +338,7 @@ const dlgNota = document.getElementById('dlg-nota');
 const FABRICAS_ROMPECABEZAS = {
   luces: crearRompecabezasLuces,
   hielo: crearRompecabezasHielo,
+  regalos: crearRompecabezasRegalos,
 };
 
 function abrirRompecabezas(casa) {
