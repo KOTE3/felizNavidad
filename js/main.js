@@ -1,8 +1,10 @@
 // Punto de entrada: configuración del lienzo, ciclo de juego, entrada táctil
 // e interfaz (portada, pista y diálogos).
 
-import { ANCHO, ALTO, PLAZA, CASAS } from './datos.js';
+import { ANCHO, ALTO, PLAZA, CASAS, MENSAJE_PENDIENTE } from './datos.js';
 import { crearProtagonista } from './sprites.js';
+import { crearSpritesFamilia } from './familia.js';
+import { crearEscenaInterior } from './interior.js';
 import {
   crearFondo, crearNevada, dibujarEstrellas, dibujarCasa, dibujarPino,
   dibujarFarol, dibujarArbol, dibujarLucesCamino, altoTecho, PINOS, FAROLES,
@@ -14,6 +16,8 @@ import { crearRompecabezasRegalos } from './rompecabezas/regalos.js';
 const VELOCIDAD = 40; // píxeles lógicos por segundo
 const CLAVE_PROGRESO = 'navidad-casas-visitadas';
 const CLAVE_RESUELTOS = 'navidad-caminos-resueltos';
+const CLAVE_LEIDOS = 'navidad-mensajes-leidos';
+const DURACION_FUNDIDO = 0.45; // segundos del fundido al entrar a una casa
 const ARBOL = { x: 90, y: 296 };
 
 // --- Lienzos -----------------------------------------------------------------
@@ -45,6 +49,7 @@ ajustarTamano();
 const fondo = crearFondo();
 const nevada = crearNevada(70);
 const sprites = crearProtagonista();
+const spritesFamilia = crearSpritesFamilia();
 
 // --- Progreso ----------------------------------------------------------------
 
@@ -69,10 +74,13 @@ function guardarConjunto(clave, conjunto) {
 function guardarProgreso() {
   guardarConjunto(CLAVE_PROGRESO, visitadas);
   guardarConjunto(CLAVE_RESUELTOS, resueltos);
+  guardarConjunto(CLAVE_LEIDOS, leidos);
 }
 
 const visitadas = leerConjunto(CLAVE_PROGRESO);
 const resueltos = leerConjunto(CLAVE_RESUELTOS);
+// Mensajes ya abiertos, con clave 'casa:persona'.
+const leidos = leerConjunto(CLAVE_LEIDOS);
 
 // Instante en que se encendió la guirnalda de cada camino. Los caminos
 // resueltos en sesiones anteriores se muestran encendidos desde el inicio.
@@ -83,11 +91,13 @@ let tiempo = 0;
 
 // --- Escenas ---------------------------------------------------------------------
 
-// 'pueblo' o 'rompecabezas'. El rompecabezas activo y su casa se guardan
-// aparte para poder volver al pueblo sin perder el estado del personaje.
+// 'pueblo', 'rompecabezas' o 'interior'. La escena activa se guarda aparte
+// para poder volver al pueblo sin perder el estado del personaje.
 let escena = 'pueblo';
 let rompecabezas = null;
 let casaRompecabezas = null;
+let interior = null;
+let inicioFundido = -Infinity;
 
 // --- Personaje -----------------------------------------------------------------
 
@@ -119,7 +129,7 @@ function irA(casa) {
     return;
   }
   if (pj.en === casa.id) {
-    abrirDialogo(casa);
+    entrarACasa(casa);
     return;
   }
   pj.ruta = [...rutaHaciaPlaza(), ...casa.camino.slice(1)];
@@ -145,7 +155,7 @@ function llegar() {
     pj.dir = 'arriba';
     visitadas.add(casa.id);
     guardarProgreso();
-    abrirDialogo(casa);
+    entrarACasa(casa);
   }
   pj.destino = null;
   actualizarPista();
@@ -232,10 +242,20 @@ function ciclo(ahora) {
     // El rompecabezas puede cerrarse a sí mismo al resolverse.
     if (escena === 'rompecabezas') rompecabezas.dibujar(p);
   }
+  if (escena === 'interior') {
+    interior.actualizar(dt);
+    interior.dibujar(p);
+  }
   if (escena === 'pueblo') {
     actualizarPersonaje(dt);
     nevada.actualizar(dt);
     dibujarEscena(tiempo);
+  }
+
+  const fundido = 1 - (tiempo - inicioFundido) / DURACION_FUNDIDO;
+  if (fundido > 0) {
+    p.fillStyle = `rgba(8,10,24,${fundido})`;
+    p.fillRect(0, 0, ANCHO, ALTO);
   }
 
   g.imageSmoothingEnabled = false;
@@ -272,8 +292,13 @@ const UMBRAL_DESLIZ = 10;
 let inicioGesto = null;
 
 lienzo.addEventListener('pointerdown', (e) => {
-  if (!portada.hidden || !dialogo.hidden) return;
+  if (!portada.hidden || !dialogo.hidden || !carta.hidden) return;
   const { x, y } = aCoordenadasLogicas(e);
+  if (escena === 'interior') {
+    const persona = interior.tocar(x, y);
+    if (persona) abrirCarta(interiorCasa, persona);
+    return;
+  }
   if (escena === 'rompecabezas') {
     // Los rompecabezas se resuelven al soltar, cuando ya se sabe si el
     // gesto fue un toque o un deslizamiento.
@@ -380,6 +405,64 @@ function cerrarRompecabezas() {
   actualizarPista();
 }
 
+// --- Interior de las casas ----------------------------------------------------
+
+const panelInt = document.getElementById('panel-int');
+const intTitulo = document.getElementById('int-titulo');
+const carta = document.getElementById('carta');
+const cartaNombre = document.getElementById('carta-nombre');
+const cartaTexto = document.getElementById('carta-texto');
+let interiorCasa = null;
+
+// Las casas que aún no tienen interior siguen mostrando el diálogo simple.
+function entrarACasa(casa) {
+  if (!casa.interior) {
+    abrirDialogo(casa);
+    return;
+  }
+  interiorCasa = casa;
+  interior = crearEscenaInterior({ casa, spritesFamilia, protagonista: sprites, leidos });
+  escena = 'interior';
+  inicioFundido = tiempo;
+  intTitulo.textContent = casa.titulo;
+  document.body.classList.add('en-interior');
+  panelInt.hidden = false;
+  pista.hidden = true;
+  hud.hidden = true;
+}
+
+function salirDeCasa() {
+  escena = 'pueblo';
+  inicioFundido = tiempo;
+  interior = null;
+  interiorCasa = null;
+  document.body.classList.remove('en-interior');
+  panelInt.hidden = true;
+  pista.hidden = false;
+  hud.hidden = false;
+  actualizarPista();
+}
+
+function abrirCarta(casa, persona) {
+  interior.saltar(persona.id);
+  leidos.add(`${casa.id}:${persona.id}`);
+  guardarProgreso();
+  cartaNombre.textContent = persona.nombre;
+  cartaTexto.textContent = persona.mensaje || MENSAJE_PENDIENTE;
+  carta.hidden = false;
+  document.getElementById('carta-cerrar').focus();
+}
+
+function cerrarCarta() {
+  carta.hidden = true;
+}
+
+document.getElementById('int-salir').addEventListener('click', salirDeCasa);
+document.getElementById('carta-cerrar').addEventListener('click', cerrarCarta);
+carta.addEventListener('click', (e) => {
+  if (e.target === carta) cerrarCarta();
+});
+
 document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());
 document.getElementById('rq-salir').addEventListener('click', cerrarRompecabezas);
 rqReiniciar.addEventListener('click', () => rompecabezas?.reiniciar?.());
@@ -428,6 +511,7 @@ document.getElementById('dlg-quedarse').addEventListener('click', cerrarDialogo)
 document.getElementById('reiniciar').addEventListener('click', () => {
   visitadas.clear();
   resueltos.clear();
+  leidos.clear();
   encendidoDesde.clear();
   guardarProgreso();
   // El personaje vuelve a la plaza para que el estado sea el de una partida nueva.
@@ -436,7 +520,9 @@ document.getElementById('reiniciar').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !dialogo.hidden) cerrarDialogo();
+  if (e.key !== 'Escape') return;
+  if (!carta.hidden) cerrarCarta();
+  else if (!dialogo.hidden) cerrarDialogo();
 });
 
 actualizarPista();

@@ -3,6 +3,10 @@
 .vscode/
 .idea/
 
+# Fotografías de referencia para el diseño de personajes: son privadas y no
+# deben publicarse con el sitio.
+referencias/
+
 # Archivos del sistema operativo
 Thumbs.db
 Desktop.ini

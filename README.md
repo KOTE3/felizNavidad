@@ -27,6 +27,9 @@ Luego abrir `http://localhost:5173`.
 | `js/rompecabezas/regalos.js` | Rompecabezas «Abre paso»: arrastrar cajas de regalo para liberar el paso del trineo. |
 | `js/rompecabezas/regalos-logica.js` | Reglas y solucionador (búsqueda en anchura) del rompecabezas de regalos; sin dependencias del navegador. |
 | `js/rompecabezas/regalos-niveles.js` | Niveles del rompecabezas de regalos, validados con el solucionador. |
+| `js/familia.js` | Sprites de los familiares en pixel art. |
+| `js/interiores.js` | Decorado navideño del interior de cada casa. |
+| `js/interior.js` | Escena del interior: familiares animados, detección de toques y marca de mensajes leídos. |
 
 ## Estado
 
@@ -34,6 +37,8 @@ Luego abrir `http://localhost:5173`.
 - [x] Rompecabezas de luces (casa de la familia de mamá).
 - [x] Rompecabezas de hielo (casa de la familia de papá).
 - [x] Rompecabezas de regalos deslizantes (casa del novio).
-- [ ] Interiores de las casas con mensajes.
+- [x] Interiores de las casas de la familia de mamá y de papá.
+- [ ] Interior de la casa del novio.
+- [ ] Mensajes de cada familiar (en `js/datos.js`, campo `mensaje`).
 - [ ] Mensaje final.
 - [ ] Publicación en GitHub Pages.

@@ -12,6 +12,9 @@ export const HORIZONTE = 48;
 // Punto de partida del personaje, frente al árbol de la plaza.
 export const PLAZA = { x: 90, y: 236 };
 
+// Texto que se muestra mientras un familiar no tenga mensaje asignado.
+export const MENSAJE_PENDIENTE = 'Muy pronto aquí habrá un mensaje especial para ti.';
+
 // Cada casa define su posición (esquina superior izquierda de la pared),
 // su paleta y el camino que la une con la plaza. El primer punto del camino
 // es siempre la plaza y el último es el punto frente a la puerta.
@@ -28,6 +31,17 @@ export const CASAS = [
     camino: [PLAZA, { x: 62, y: 216 }, { x: 33, y: 194 }, { x: 33, y: 176 }],
     // Rompecabezas que hay que resolver antes de poder recorrer el camino.
     rompecabezas: { tipo: 'luces', niveles: [{ tam: 4 }, { tam: 5 }] },
+    // Interior: posiciones en el lienzo de 90 x 160 (y = punto de apoyo de
+    // los pies). El sprite de cada persona se define en js/familia.js.
+    interior: {
+      protagonista: { x: 45, y: 154 },
+      personas: [
+        { id: 'mama', nombre: 'Mamá', x: 33, y: 118, mensaje: '' },
+        { id: 'vladimir', nombre: 'Vladimir', x: 52, y: 117, mensaje: '' },
+        { id: 'isabela', nombre: 'Isabela', x: 20, y: 136, mensaje: '' },
+        { id: 'jose', nombre: 'José', x: 70, y: 137, mensaje: '' },
+      ],
+    },
   },
   {
     id: 'papa',
@@ -44,6 +58,19 @@ export const CASAS = [
       niveles: [
         { cols: 7, filas: 8, obstaculos: 9, minimo: 4 },
         { cols: 8, filas: 9, obstaculos: 14, minimo: 6 },
+      ],
+    },
+    // La mesa servida está contra la pared del fondo; la familia se para
+    // delante en dos filas para que todos se vean completos.
+    interior: {
+      protagonista: { x: 55, y: 156 },
+      personas: [
+        { id: 'abuela', nombre: 'Abuela', x: 24, y: 120, mensaje: '' },
+        { id: 'abuelo', nombre: 'Abuelo', x: 45, y: 119, mensaje: '' },
+        { id: 'papa', nombre: 'Papá', x: 66, y: 120, mensaje: '' },
+        { id: 'karol', nombre: 'Tía Karol', x: 14, y: 142, mensaje: '' },
+        { id: 'santiago', nombre: 'Santiago', x: 34, y: 147, mensaje: '' },
+        { id: 'martina', nombre: 'Martina', x: 77, y: 141, mensaje: '' },
       ],
     },
   },

@@ -45,6 +45,10 @@ body.en-rompecabezas {
   background: #0f1838;
 }
 
+body.en-interior {
+  background: #3a2418;
+}
+
 #juego {
   position: relative;
 }
@@ -170,8 +174,67 @@ button {
   outline-offset: 2px;
 }
 
+/* Panel del interior de una casa: título sobre la pared y botón para salir
+   abajo a la izquierda, fuera de la zona donde están los familiares. */
+#panel-int {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 12px 12px;
+  pointer-events: none;
+}
+
+#panel-int header {
+  align-self: stretch;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(14, 20, 44, 0.72);
+  text-align: center;
+}
+
+#panel-int h2 {
+  margin: 0;
+  color: var(--oro);
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+#panel-int .ayuda {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+#int-salir {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 3px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--crema);
+  color: var(--tinta);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 0 #b9ad98;
+}
+
+#int-salir:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+#carta-texto {
+  font-size: 17px;
+  line-height: 1.35;
+  white-space: pre-line;
+  text-align: left;
+}
+
 /* Portada y diálogos comparten el mismo estilo de tarjeta de papel. */
 #portada,
+#carta,
 #dialogo {
   position: absolute;
   inset: 0;
@@ -181,9 +244,15 @@ button {
   background: rgba(8, 12, 30, 0.55);
 }
 
-#dialogo {
+#dialogo,
+#carta {
   position: fixed;
   z-index: 10;
+}
+
+#carta .tarjeta {
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 [hidden] {
