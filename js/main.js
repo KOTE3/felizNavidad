@@ -5,11 +5,13 @@ import { ANCHO, ALTO, PLAZA, CASAS } from './datos.js';
 import { crearProtagonista } from './sprites.js';
 import {
   crearFondo, crearNevada, dibujarEstrellas, dibujarCasa, dibujarPino,
-  dibujarFarol, dibujarArbol, altoTecho, PINOS, FAROLES,
+  dibujarFarol, dibujarArbol, dibujarLucesCamino, altoTecho, PINOS, FAROLES,
 } from './pueblo.js';
+import { crearRompecabezasLuces } from './rompecabezas/luces.js';
 
 const VELOCIDAD = 40; // píxeles lógicos por segundo
 const CLAVE_PROGRESO = 'navidad-casas-visitadas';
+const CLAVE_RESUELTOS = 'navidad-caminos-resueltos';
 const ARBOL = { x: 90, y: 296 };
 
 // --- Lienzos -----------------------------------------------------------------
@@ -46,23 +48,44 @@ const sprites = crearProtagonista();
 
 // El almacenamiento local puede no existir (modo privado, iframes con
 // restricciones); en ese caso el juego sigue funcionando sin guardar.
-function leerProgreso() {
+function leerConjunto(clave) {
   try {
-    return new Set(JSON.parse(localStorage.getItem(CLAVE_PROGRESO)) || []);
+    return new Set(JSON.parse(localStorage.getItem(clave)) || []);
   } catch {
     return new Set();
   }
 }
 
-function guardarProgreso() {
+function guardarConjunto(clave, conjunto) {
   try {
-    localStorage.setItem(CLAVE_PROGRESO, JSON.stringify([...visitadas]));
+    localStorage.setItem(clave, JSON.stringify([...conjunto]));
   } catch {
     /* sin almacenamiento disponible */
   }
 }
 
-const visitadas = leerProgreso();
+function guardarProgreso() {
+  guardarConjunto(CLAVE_PROGRESO, visitadas);
+  guardarConjunto(CLAVE_RESUELTOS, resueltos);
+}
+
+const visitadas = leerConjunto(CLAVE_PROGRESO);
+const resueltos = leerConjunto(CLAVE_RESUELTOS);
+
+// Instante en que se encendió la guirnalda de cada camino. Los caminos
+// resueltos en sesiones anteriores se muestran encendidos desde el inicio.
+const encendidoDesde = new Map([...resueltos].map((id) => [id, -Infinity]));
+
+// Reloj global en segundos, compartido por la animación y los eventos.
+let tiempo = 0;
+
+// --- Escenas ---------------------------------------------------------------------
+
+// 'pueblo' o 'rompecabezas'. El rompecabezas activo y su casa se guardan
+// aparte para poder volver al pueblo sin perder el estado del personaje.
+let escena = 'pueblo';
+let rompecabezas = null;
+let casaRompecabezas = null;
 
 // --- Personaje -----------------------------------------------------------------
 
@@ -89,6 +112,10 @@ function rutaHaciaPlaza() {
 
 function irA(casa) {
   if (pj.ruta.length) return;
+  if (casa.rompecabezas && !resueltos.has(casa.id)) {
+    abrirRompecabezas(casa);
+    return;
+  }
   if (pj.en === casa.id) {
     abrirDialogo(casa);
     return;
@@ -170,6 +197,9 @@ function dibujarPersonaje() {
 function dibujarEscena(t) {
   p.drawImage(fondo, 0, 0);
   dibujarEstrellas(p, t);
+  CASAS.forEach((c) => {
+    if (encendidoDesde.has(c.id)) dibujarLucesCamino(p, c, t, encendidoDesde.get(c.id));
+  });
 
   // Todo lo que tiene base en el suelo se ordena por su coordenada y para
   // que lo que está más abajo en pantalla quede por delante.
@@ -193,11 +223,18 @@ function ciclo(ahora) {
   // Se limita el paso de tiempo para evitar saltos al volver de otra pestaña.
   const dt = Math.min((ahora - anterior) / 1000, 0.05);
   anterior = ahora;
-  const t = ahora / 1000;
+  tiempo = ahora / 1000;
 
-  actualizarPersonaje(dt);
-  nevada.actualizar(dt);
-  dibujarEscena(t);
+  if (escena === 'rompecabezas') {
+    rompecabezas.actualizar(dt);
+    // El rompecabezas puede cerrarse a sí mismo al resolverse.
+    if (escena === 'rompecabezas') rompecabezas.dibujar(p);
+  }
+  if (escena === 'pueblo') {
+    actualizarPersonaje(dt);
+    nevada.actualizar(dt);
+    dibujarEscena(tiempo);
+  }
 
   g.imageSmoothingEnabled = false;
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -230,6 +267,10 @@ function casaEn(x, y) {
 lienzo.addEventListener('pointerdown', (e) => {
   if (!portada.hidden || !dialogo.hidden) return;
   const { x, y } = aCoordenadasLogicas(e);
+  if (escena === 'rompecabezas') {
+    rompecabezas.tocar(x, y);
+    return;
+  }
   const casa = casaEn(x, y);
   if (casa) {
     irA(casa);
@@ -245,6 +286,52 @@ const dialogo = document.getElementById('dialogo');
 const dlgTitulo = document.getElementById('dlg-titulo');
 const dlgMiembros = document.getElementById('dlg-miembros');
 const pista = document.getElementById('pista');
+const hud = document.getElementById('hud');
+const panelRq = document.getElementById('panel-rq');
+const rqNivel = document.getElementById('rq-nivel');
+const dlgNota = document.getElementById('dlg-nota');
+
+const FABRICAS_ROMPECABEZAS = {
+  luces: crearRompecabezasLuces,
+};
+
+function abrirRompecabezas(casa) {
+  casaRompecabezas = casa;
+  rompecabezas = FABRICAS_ROMPECABEZAS[casa.rompecabezas.tipo]({
+    niveles: casa.rompecabezas.niveles,
+    colorTecho: casa.techo,
+    alCambiarNivel: (actual, total) => {
+      rqNivel.textContent = `Nivel ${actual} de ${total}`;
+    },
+    alResolver: () => {
+      resueltos.add(casa.id);
+      encendidoDesde.set(casa.id, tiempo);
+      guardarProgreso();
+      cerrarRompecabezas();
+      irA(casa);
+    },
+  });
+  rompecabezas.iniciar();
+  escena = 'rompecabezas';
+  document.body.classList.add('en-rompecabezas');
+  panelRq.hidden = false;
+  pista.hidden = true;
+  hud.hidden = true;
+}
+
+function cerrarRompecabezas() {
+  escena = 'pueblo';
+  document.body.classList.remove('en-rompecabezas');
+  rompecabezas = null;
+  casaRompecabezas = null;
+  panelRq.hidden = true;
+  pista.hidden = false;
+  hud.hidden = false;
+  actualizarPista();
+}
+
+document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());
+document.getElementById('rq-salir').addEventListener('click', cerrarRompecabezas);
 
 function actualizarPista() {
   if (pj.ruta.length) {
@@ -267,6 +354,7 @@ function abrirDialogo(casa) {
       return li;
     }),
   );
+  dlgNota.hidden = Boolean(casa.rompecabezas);
   dialogo.hidden = false;
   document.getElementById('dlg-volver').focus();
 }
@@ -288,7 +376,11 @@ document.getElementById('dlg-quedarse').addEventListener('click', cerrarDialogo)
 
 document.getElementById('reiniciar').addEventListener('click', () => {
   visitadas.clear();
+  resueltos.clear();
+  encendidoDesde.clear();
   guardarProgreso();
+  // El personaje vuelve a la plaza para que el estado sea el de una partida nueva.
+  Object.assign(pj, { x: PLAZA.x, y: PLAZA.y, dir: 'abajo', ruta: [], destino: null, en: null });
   actualizarPista();
 });
 

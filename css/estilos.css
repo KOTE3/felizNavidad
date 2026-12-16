@@ -40,6 +40,11 @@ body {
   }
 }
 
+/* Durante un rompecabezas no hay suelo nevado: el fondo sobrante es noche. */
+body.en-rompecabezas {
+  background: #0f1838;
+}
+
 #juego {
   position: relative;
 }
@@ -95,6 +100,74 @@ button {
   margin: 0;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* Panel del rompecabezas: texto arriba y botones abajo, dejando libre la
+   franja central donde el lienzo dibuja el tablero. Solo los botones
+   capturan toques; el resto los deja pasar al lienzo. */
+#panel-rq {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+#panel-rq h2 {
+  margin: 0;
+  color: var(--oro);
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+#rq-nivel {
+  margin: 2px 0 4px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+#panel-rq .ayuda {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+#panel-rq .botones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+#panel-rq button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 3px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--oro);
+  color: var(--tinta);
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: 0 4px 0 #b8901c;
+}
+
+#panel-rq button.secundario {
+  background: var(--crema);
+  box-shadow: 0 4px 0 #b9ad98;
+}
+
+#panel-rq button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+#panel-rq button:focus-visible {
+  outline: 3px solid var(--crema);
+  outline-offset: 2px;
 }
 
 /* Portada y diálogos comparten el mismo estilo de tarjeta de papel. */

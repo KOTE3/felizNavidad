@@ -26,6 +26,8 @@ export const CASAS = [
     puerta: '#7a4a2a',
     miembros: ['Mamá', 'Pareja de mamá', 'Hermano', 'Hermana'],
     camino: [PLAZA, { x: 62, y: 216 }, { x: 33, y: 194 }, { x: 33, y: 176 }],
+    // Rompecabezas que hay que resolver antes de poder recorrer el camino.
+    rompecabezas: { tipo: 'luces', niveles: [{ tam: 4 }, { tam: 5 }] },
   },
   {
     id: 'papa',

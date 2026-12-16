@@ -388,6 +388,53 @@ export function dibujarArbol(p, cx, base, t) {
 }
 
 // ---------------------------------------------------------------------------
+// Guirnalda a lo largo de un camino ya desbloqueado. Las bombillas aparecen
+// en orden desde la plaza hacia la casa a partir del instante `desde`, de
+// modo que al resolver el rompecabezas el camino se "enciende" en cadena.
+// ---------------------------------------------------------------------------
+
+const SEPARACION_BOMBILLAS = 7;
+const RETRASO_POR_BOMBILLA = 0.05;
+
+function puntosGuirnalda(camino) {
+  const puntos = [];
+  for (let i = 0; i < camino.length - 1; i++) {
+    const a = camino[i];
+    const b = camino[i + 1];
+    const largo = Math.hypot(b.x - a.x, b.y - a.y);
+    const nx = -(b.y - a.y) / largo;
+    const ny = (b.x - a.x) / largo;
+    for (let d = i === 0 ? 10 : 0; d < largo; d += SEPARACION_BOMBILLAS) {
+      const x = a.x + ((b.x - a.x) * d) / largo;
+      const y = a.y + ((b.y - a.y) * d) / largo;
+      puntos.push({ x: Math.round(x + nx * 6), y: Math.round(y + ny * 6) });
+      puntos.push({ x: Math.round(x - nx * 6), y: Math.round(y - ny * 6) });
+    }
+  }
+  return puntos;
+}
+
+const cacheGuirnaldas = new Map();
+
+export function dibujarLucesCamino(p, casa, t, desde) {
+  if (!cacheGuirnaldas.has(casa.id)) cacheGuirnaldas.set(casa.id, puntosGuirnalda(casa.camino));
+  const puntos = cacheGuirnaldas.get(casa.id);
+  const transcurrido = t - desde;
+  const fase = Math.floor(t * 2);
+
+  puntos.forEach((pt, i) => {
+    const orden = i >> 1;
+    if (transcurrido < orden * RETRASO_POR_BOMBILLA) return;
+    const encendida = (orden + fase) % 3 !== 0;
+    p.fillStyle = '#2d6b45';
+    p.fillRect(pt.x, pt.y + 2, 1, 1);
+    p.fillStyle = encendida ? COLORES_LUCES[orden % 4] : '#5a6078';
+    p.fillRect(pt.x, pt.y, 1, 2);
+    if (encendida && orden % 2 === 0) brillo(p, pt.x, pt.y + 1, 5, '255,225,160', 0.28);
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Nevada en primer plano.
 // ---------------------------------------------------------------------------
 

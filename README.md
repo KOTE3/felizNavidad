@@ -21,12 +21,15 @@ Luego abrir `http://localhost:5173`.
 | `js/datos.js` | Casas, familias, caminos y decoración. Aquí se editan nombres y textos. |
 | `js/sprites.js` | Sprites en pixel art definidos como mapas de caracteres. |
 | `js/pueblo.js` | Dibujo del pueblo: fondo, casas, árbol, faroles y nevada. |
-| `js/main.js` | Ciclo de juego, movimiento del personaje, entrada táctil e interfaz. |
+| `js/main.js` | Ciclo de juego, escenas, movimiento del personaje, entrada táctil e interfaz. |
+| `js/rompecabezas/luces.js` | Rompecabezas «Enciende el camino»: girar tramos de guirnalda hasta conectar el enchufe con la casa. |
 
 ## Estado
 
 - [x] Pueblo con tres casas y personaje que camina al tocar.
-- [ ] Rompecabezas de cada camino.
+- [x] Rompecabezas de luces (casa de la familia de mamá).
+- [ ] Rompecabezas de hielo (casa de la familia de papá).
+- [ ] Rompecabezas de regalos deslizantes (casa del novio).
 - [ ] Interiores de las casas con mensajes.
 - [ ] Mensaje final.
 - [ ] Publicación en GitHub Pages.
