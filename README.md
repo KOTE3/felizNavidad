@@ -23,12 +23,13 @@ Luego abrir `http://localhost:5173`.
 | `js/pueblo.js` | Dibujo del pueblo: fondo, casas, árbol, faroles y nevada. |
 | `js/main.js` | Ciclo de juego, escenas, movimiento del personaje, entrada táctil e interfaz. |
 | `js/rompecabezas/luces.js` | Rompecabezas «Enciende el camino»: girar tramos de guirnalda hasta conectar el enchufe con la casa. |
+| `js/rompecabezas/hielo.js` | Rompecabezas «Camino de hielo»: deslizarse sobre un lago congelado hasta detenerse en la puerta. |
 
 ## Estado
 
 - [x] Pueblo con tres casas y personaje que camina al tocar.
 - [x] Rompecabezas de luces (casa de la familia de mamá).
-- [ ] Rompecabezas de hielo (casa de la familia de papá).
+- [x] Rompecabezas de hielo (casa de la familia de papá).
 - [ ] Rompecabezas de regalos deslizantes (casa del novio).
 - [ ] Interiores de las casas con mensajes.
 - [ ] Mensaje final.

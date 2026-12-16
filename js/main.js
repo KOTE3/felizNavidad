@@ -8,6 +8,7 @@ import {
   dibujarFarol, dibujarArbol, dibujarLucesCamino, altoTecho, PINOS, FAROLES,
 } from './pueblo.js';
 import { crearRompecabezasLuces } from './rompecabezas/luces.js';
+import { crearRompecabezasHielo } from './rompecabezas/hielo.js';
 
 const VELOCIDAD = 40; // píxeles lógicos por segundo
 const CLAVE_PROGRESO = 'navidad-casas-visitadas';
@@ -264,11 +265,19 @@ function casaEn(x, y) {
   });
 }
 
+// Distancia mínima, en píxeles lógicos, para que un gesto cuente como
+// deslizamiento y no como toque.
+const UMBRAL_DESLIZ = 10;
+let inicioGesto = null;
+
 lienzo.addEventListener('pointerdown', (e) => {
   if (!portada.hidden || !dialogo.hidden) return;
   const { x, y } = aCoordenadasLogicas(e);
   if (escena === 'rompecabezas') {
-    rompecabezas.tocar(x, y);
+    // Los rompecabezas se resuelven al soltar, cuando ya se sabe si el
+    // gesto fue un toque o un deslizamiento.
+    inicioGesto = { x, y };
+    lienzo.setPointerCapture?.(e.pointerId);
     return;
   }
   const casa = casaEn(x, y);
@@ -277,6 +286,25 @@ lienzo.addEventListener('pointerdown', (e) => {
   } else if (Math.hypot(x - ARBOL.x, y - 266) < 42) {
     volverAPlaza();
   }
+});
+
+lienzo.addEventListener('pointerup', (e) => {
+  if (escena !== 'rompecabezas' || !inicioGesto) return;
+  const { x, y } = aCoordenadasLogicas(e);
+  const dx = x - inicioGesto.x;
+  const dy = y - inicioGesto.y;
+  const origen = inicioGesto;
+  inicioGesto = null;
+  if (rompecabezas.deslizar && Math.hypot(dx, dy) >= UMBRAL_DESLIZ) {
+    if (Math.abs(dx) > Math.abs(dy)) rompecabezas.deslizar(dx > 0 ? 'derecha' : 'izquierda');
+    else rompecabezas.deslizar(dy > 0 ? 'abajo' : 'arriba');
+  } else {
+    rompecabezas.tocar(origen.x, origen.y);
+  }
+});
+
+lienzo.addEventListener('pointercancel', () => {
+  inicioGesto = null;
 });
 
 // --- Interfaz ----------------------------------------------------------------
@@ -289,10 +317,14 @@ const pista = document.getElementById('pista');
 const hud = document.getElementById('hud');
 const panelRq = document.getElementById('panel-rq');
 const rqNivel = document.getElementById('rq-nivel');
+const rqTitulo = document.getElementById('rq-titulo');
+const rqAyuda = document.getElementById('rq-ayuda');
+const rqReiniciar = document.getElementById('rq-reiniciar');
 const dlgNota = document.getElementById('dlg-nota');
 
 const FABRICAS_ROMPECABEZAS = {
   luces: crearRompecabezasLuces,
+  hielo: crearRompecabezasHielo,
 };
 
 function abrirRompecabezas(casa) {
@@ -300,6 +332,7 @@ function abrirRompecabezas(casa) {
   rompecabezas = FABRICAS_ROMPECABEZAS[casa.rompecabezas.tipo]({
     niveles: casa.rompecabezas.niveles,
     colorTecho: casa.techo,
+    sprites,
     alCambiarNivel: (actual, total) => {
       rqNivel.textContent = `Nivel ${actual} de ${total}`;
     },
@@ -311,6 +344,9 @@ function abrirRompecabezas(casa) {
       irA(casa);
     },
   });
+  rqTitulo.textContent = rompecabezas.titulo;
+  rqAyuda.textContent = rompecabezas.ayuda;
+  rqReiniciar.hidden = !rompecabezas.reiniciar;
   rompecabezas.iniciar();
   escena = 'rompecabezas';
   document.body.classList.add('en-rompecabezas');
@@ -332,6 +368,7 @@ function cerrarRompecabezas() {
 
 document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());
 document.getElementById('rq-salir').addEventListener('click', cerrarRompecabezas);
+rqReiniciar.addEventListener('click', () => rompecabezas?.reiniciar?.());
 
 function actualizarPista() {
   if (pj.ruta.length) {

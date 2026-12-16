@@ -39,6 +39,13 @@ export const CASAS = [
     puerta: '#5b3620',
     miembros: ['Papá', 'Pareja de papá', 'Hermana', 'Hermano', 'Abuelita', 'Abuelito'],
     camino: [PLAZA, { x: 118, y: 216 }, { x: 147, y: 194 }, { x: 147, y: 176 }],
+    rompecabezas: {
+      tipo: 'hielo',
+      niveles: [
+        { cols: 7, filas: 8, obstaculos: 9, minimo: 4 },
+        { cols: 8, filas: 9, obstaculos: 14, minimo: 6 },
+      ],
+    },
   },
   {
     id: 'novio',

@@ -316,6 +316,9 @@ export function crearRompecabezasLuces({ niveles, colorTecho, alCambiarNivel, al
   }
 
   return {
+    titulo: 'Enciende el camino',
+    ayuda: 'Toca los cables para girarlos y lleva la luz del enchufe hasta la casa.',
+
     actualizar(dt) {
       tiempo += dt;
       nivel.piezas.forEach((fila) => fila.forEach((pieza) => {
