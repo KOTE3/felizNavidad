@@ -37,9 +37,10 @@ export const CASAS = [
       protagonista: { x: 45, y: 154 },
       personas: [
         { id: 'mama', nombre: 'Mamá', x: 33, y: 118, mensaje: '' },
-        { id: 'vladimir', nombre: 'Vladimir', x: 52, y: 117, mensaje: '' },
+        { id: 'vladimir', nombre: 'Vladmir', x: 52, y: 117, mensaje: '' },
         { id: 'isabela', nombre: 'Isabela', x: 20, y: 136, mensaje: '' },
-        { id: 'jose', nombre: 'José', x: 70, y: 137, mensaje: '' },
+        { id: 'albertoSimon', nombre: 'Alberto Simón', x: 45, y: 133, mensaje: '' },
+        { id: 'jose', nombre: 'Jose', x: 70, y: 137, mensaje: '' },
       ],
     },
   },
@@ -87,6 +88,13 @@ export const CASAS = [
     // Los niveles se eligen al azar dentro de cada grupo de dificultad
     // (ver js/rompecabezas/regalos-niveles.js).
     rompecabezas: { tipo: 'regalos', niveles: [{ grupo: 'facil' }, { grupo: 'dificil' }] },
+    interior: {
+      protagonista: { x: 45, y: 154 },
+      personas: [
+        { id: 'sebastian', nombre: 'Sebastián', x: 36, y: 124, mensaje: '' },
+        { id: 'mamaNovio', nombre: 'Mamá de Sebastián', x: 56, y: 124, mensaje: '' },
+      ],
+    },
   },
 ];
 

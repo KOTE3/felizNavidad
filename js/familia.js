@@ -119,6 +119,27 @@ export const FAMILIA = {
     ],
   },
 
+  // Beagle sentado de frente, con collar navideño y cascabel.
+  albertoSimon: {
+    paleta: {
+      e: '#2a1a12', c: '#c98a4f', C: '#a86b36', w: '#f6f0e6', W: '#dcd3c4',
+      n: '#3a2420', r: '#d6283a', y: '#ffd23f',
+    },
+    filas: [
+      '...cccccc...',
+      '..cccwwccc..',
+      '.CcecwwcecC.',
+      '.CccwwwwccC.',
+      '.CCcwnnwcCC.',
+      '..C.wwww.C..',
+      '...rrryrr...',
+      '..cwwwwwwc..',
+      '..cwwwwwwcc.',
+      '..cwwwwwwc..',
+      '..wW.ww.Ww..',
+    ],
+  },
+
   // Casa de la familia de papá -------------------------------------------------
   papa: {
     paleta: {
@@ -272,6 +293,65 @@ export const FAMILIA = {
       '.stttttttts.',
       '...pp..pp...',
       '...bb..bb...',
+    ],
+  },
+
+  // Casa del novio: ambos con ropa navideña -------------------------------------
+  // Gorro de Papá Noel sobre el pelo rizado y saco rojo con un pino.
+  sebastian: {
+    paleta: {
+      ...BASE, R: '#d6283a', W: '#f4f1e6', h: '#1f1a1c', s: '#f0cfb4', y: '#1f1a1c',
+      t: '#c8303c', T: '#9e2530', x: '#f4f1e6', g: '#2e8b4a', p: '#3f557d', b: '#3a2a22',
+    },
+    filas: [
+      '........WW..',
+      '....RRRRWW..',
+      '...RRRRRR...',
+      '..WWWWWWWW..',
+      '.hhsssssshh.',
+      '.hsyyssyysh.',
+      '.sssessesss.',
+      '..ssessess..',
+      '..sowwwwos..',
+      '...soooos...',
+      '....ssss....',
+      '.ttxttttxtt.',
+      'tttttggttttt',
+      'ttttggggtttt',
+      'txtxtxtxtxtx',
+      'ssTTTTTTTTss',
+      '..pppppppp..',
+      '..ppp..ppp..',
+      '..bbb..bbb..',
+    ],
+  },
+  // Saco verde con copo de nieve, bufanda a rayas y acebo en el pelo.
+  mamaNovio: {
+    paleta: {
+      ...BASE, h: '#b8a284', H: '#d6c6a8', s: '#efc9ae', y: '#8a7458', e: '#3e4f60',
+      g: '#2e8b4a', r: '#d6283a', u: '#d6283a', U: '#f4f1e6',
+      t: '#2e7a4a', x: '#f4f1e6', p: '#3a3f55', b: '#5a3a2a',
+    },
+    filas: [
+      '...hhhhhh...',
+      '..hHhhhhhgr.',
+      '.hhhhhhhhhg.',
+      '.hhsssssshh.',
+      '.hsyyssyysh.',
+      '.hssessessh.',
+      '.hssessessh.',
+      '.hsmossomsh.',
+      '.hhssoosshh.',
+      '..hhsssshh..',
+      '.uUuUuUuUuu.',
+      'tttuUttttttt',
+      'tttUuttxtttt',
+      'tttuUtxxxttt',
+      'tttttttxtttt',
+      'ssttttttttss',
+      '..pppppppp..',
+      '..ppp..ppp..',
+      '..bbb..bbb..',
     ],
   },
 };

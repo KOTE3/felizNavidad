@@ -290,13 +290,16 @@ function casaEn(x, y) {
 // deslizamiento y no como toque.
 const UMBRAL_DESLIZ = 10;
 let inicioGesto = null;
+let toqueInterior = null;
 
 lienzo.addEventListener('pointerdown', (e) => {
   if (!portada.hidden || !dialogo.hidden || !carta.hidden) return;
   const { x, y } = aCoordenadasLogicas(e);
   if (escena === 'interior') {
-    const persona = interior.tocar(x, y);
-    if (persona) abrirCarta(interiorCasa, persona);
+    // La carta se abre al soltar: si se abriera aquí, el clic que el
+    // navegador genera al levantar el dedo caería sobre el fondo de la
+    // carta y la cerraría de inmediato.
+    toqueInterior = { x, y };
     return;
   }
   if (escena === 'rompecabezas') {
@@ -317,6 +320,15 @@ lienzo.addEventListener('pointerdown', (e) => {
 });
 
 lienzo.addEventListener('pointerup', (e) => {
+  if (escena === 'interior' && toqueInterior) {
+    const { x, y } = aCoordenadasLogicas(e);
+    const origen = toqueInterior;
+    toqueInterior = null;
+    if (Math.hypot(x - origen.x, y - origen.y) >= UMBRAL_DESLIZ) return;
+    const persona = interior.tocar(origen.x, origen.y);
+    if (persona) abrirCarta(interiorCasa, persona);
+    return;
+  }
   if (escena !== 'rompecabezas' || !inicioGesto) return;
   const { x, y } = aCoordenadasLogicas(e);
   const dx = x - inicioGesto.x;
@@ -342,6 +354,7 @@ lienzo.addEventListener('pointermove', (e) => {
 
 lienzo.addEventListener('pointercancel', () => {
   inicioGesto = null;
+  toqueInterior = null;
   rompecabezas?.soltar?.();
 });
 
@@ -450,6 +463,7 @@ function abrirCarta(casa, persona) {
   cartaNombre.textContent = persona.nombre;
   cartaTexto.textContent = persona.mensaje || MENSAJE_PENDIENTE;
   carta.hidden = false;
+  cartaAbiertaEn = performance.now();
   document.getElementById('carta-cerrar').focus();
 }
 
@@ -457,10 +471,15 @@ function cerrarCarta() {
   carta.hidden = true;
 }
 
+// Algunos navegadores móviles entregan el clic del mismo toque que abrió la
+// carta al elemento que quedó encima; se ignora el cierre en ese instante.
+const PROTECCION_CIERRE_MS = 350;
+let cartaAbiertaEn = 0;
+
 document.getElementById('int-salir').addEventListener('click', salirDeCasa);
 document.getElementById('carta-cerrar').addEventListener('click', cerrarCarta);
 carta.addEventListener('click', (e) => {
-  if (e.target === carta) cerrarCarta();
+  if (e.target === carta && performance.now() - cartaAbiertaEn > PROTECCION_CIERRE_MS) cerrarCarta();
 });
 
 document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());

@@ -287,6 +287,141 @@ function mesaPapa(q, t) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Casa del novio: sala azul con estrellas, sofá rojo, cuadro con corazón,
+// muérdago colgando del techo y chocolate caliente junto a la ventana.
+// ---------------------------------------------------------------------------
+
+function interiorNovio(q, t) {
+  // Papel de colgadura azul con estrellas pequeñas.
+  q.fillStyle = '#2f4a7a';
+  q.fillRect(0, 0, ANCHO_INT, PISO);
+  q.fillStyle = '#4a6aa3';
+  for (let y = 4; y < PISO - 14; y += 9) {
+    for (let x = ((y / 9) % 2) * 5 + 2; x < ANCHO_INT; x += 10) {
+      q.fillRect(x, y, 1, 1);
+      q.fillRect(x - 1, y + 1, 3, 1);
+      q.fillRect(x, y + 2, 1, 1);
+    }
+  }
+  // Zócalo claro.
+  q.fillStyle = '#dfe8f3';
+  q.fillRect(0, PISO - 14, ANCHO_INT, 14);
+  q.fillStyle = '#b9c8dc';
+  q.fillRect(0, PISO - 14, ANCHO_INT, 1);
+  for (let x = 4; x < ANCHO_INT; x += 10) q.fillRect(x, PISO - 11, 6, 8);
+  q.fillStyle = '#dfe8f3';
+  for (let x = 5; x < ANCHO_INT; x += 10) q.fillRect(x, PISO - 10, 4, 6);
+
+  // Piso de madera clara en tablas verticales.
+  q.fillStyle = '#b07d50';
+  q.fillRect(0, PISO, ANCHO_INT, ALTO_INT - PISO);
+  q.fillStyle = '#946640';
+  for (let x = 0; x < ANCHO_INT; x += 7) q.fillRect(x, PISO, 1, ALTO_INT - PISO);
+  for (let x = 3; x < ANCHO_INT; x += 7) q.fillRect(x, PISO + ((x * 13) % 40) + 8, 7, 1);
+  // Tapete crema con borde azul.
+  q.fillStyle = '#3b4f8f';
+  q.fillRect(14, 112, 62, 32);
+  q.fillStyle = '#f1e6d2';
+  q.fillRect(16, 114, 58, 28);
+  q.fillStyle = '#c23b3b';
+  for (let x = 20; x < 72; x += 8) {
+    q.fillRect(x, 117, 3, 1);
+    q.fillRect(x + 1, 116, 1, 3);
+    q.fillRect(x + 4, 138, 3, 1);
+    q.fillRect(x + 5, 137, 1, 3);
+  }
+
+  ventana(q, 6, 30, 16, 22, t);
+
+  // Mesita con dos tazas de chocolate y galletas, bajo la ventana.
+  q.fillStyle = '#6b4228';
+  q.fillRect(5, 84, 18, 3);
+  q.fillRect(7, 87, 2, PISO + 2 - 87);
+  q.fillRect(19, 87, 2, PISO + 2 - 87);
+  [[8, '#f4f1e6'], [15, '#d6283a']].forEach(([x, color], i) => {
+    q.fillStyle = color;
+    q.fillRect(x, 79, 4, 5);
+    q.fillRect(x + 4, 80, 1, 2);
+    q.fillStyle = '#5a3420';
+    q.fillRect(x, 79, 4, 1);
+    // Vapor que sube ondulando.
+    for (let k = 0; k < 4; k++) {
+      const fase = (t * 6 + k * 1.3 + i * 2) % 8;
+      q.fillStyle = `rgba(255,255,255,${0.5 - k * 0.1})`;
+      q.fillRect(x + 1 + Math.round(Math.sin(fase) * 1), 77 - k * 2, 1, 1);
+    }
+  });
+
+  // Sofá rojo con cojines navideños.
+  const sx = 28;
+  q.fillStyle = '#8b1f2b';
+  q.fillRect(sx, 70, 36, 14);
+  q.fillStyle = '#b8323e';
+  q.fillRect(sx + 1, 71, 34, 12);
+  q.fillStyle = '#9e2834';
+  q.fillRect(sx + 17, 72, 1, 10);
+  q.fillStyle = '#b8323e';
+  q.fillRect(sx - 3, 78, 5, 14);
+  q.fillRect(sx + 34, 78, 5, 14);
+  q.fillStyle = '#8b1f2b';
+  q.fillRect(sx - 3, 78, 5, 1);
+  q.fillRect(sx + 34, 78, 5, 1);
+  q.fillStyle = '#c8414c';
+  q.fillRect(sx + 2, 83, 32, 6);
+  q.fillStyle = '#8b1f2b';
+  q.fillRect(sx - 3, 89, 42, 3);
+  q.fillStyle = '#3a2418';
+  q.fillRect(sx - 2, 92, 2, 3);
+  q.fillRect(sx + 36, 92, 2, 3);
+  [[sx + 4, '#2e8b4a', '#f4f1e6'], [sx + 25, '#f4f1e6', '#2e8b4a']].forEach(([cx, fondo, dibujo]) => {
+    q.fillStyle = fondo;
+    q.fillRect(cx, 76, 7, 7);
+    q.fillStyle = dibujo;
+    q.fillRect(cx + 3, 77, 1, 5);
+    q.fillRect(cx + 1, 79, 5, 1);
+  });
+
+  // Cuadro con un corazón sobre el sofá.
+  q.fillStyle = '#d9a93a';
+  q.fillRect(37, 44, 18, 16);
+  q.fillStyle = '#f6efe2';
+  q.fillRect(39, 46, 14, 12);
+  q.fillStyle = '#ef6f8f';
+  ['.xx.xx.', 'xxxxxxx', 'xxxxxxx', '.xxxxx.', '..xxx..', '...x...'].forEach((fila, fy) => {
+    [...fila].forEach((ch, fx) => {
+      if (ch === 'x') q.fillRect(42 + fx, 48 + fy, 1, 1);
+    });
+  });
+
+  arbol(q, 76, PISO + 2, 44, t);
+  // Regalos extra amontonados junto al árbol.
+  [['#ffd23f', '#d6283a', 60, 5], ['#ef7fa2', '#f4f1e6', 84, 6]].forEach(([caja, cinta, x, h]) => {
+    q.fillStyle = caja;
+    q.fillRect(x, PISO + 2 - h, 6, h);
+    q.fillStyle = cinta;
+    q.fillRect(x + 2, PISO + 2 - h, 2, h);
+  });
+
+  guirnalda(q, 0, ANCHO_INT, 2, t, 4);
+
+  // Muérdago colgando del techo, con un leve vaivén.
+  const vaiven = Math.round(Math.sin(t * 1.5));
+  const mx = 46 + vaiven;
+  q.fillStyle = '#d6283a';
+  q.fillRect(46, 6, 1, 20);
+  q.fillRect(mx - 2, 26, 5, 2);
+  q.fillStyle = '#2e8b4a';
+  q.fillRect(mx - 4, 28, 3, 2);
+  q.fillRect(mx + 2, 28, 3, 2);
+  q.fillRect(mx - 3, 30, 2, 2);
+  q.fillRect(mx + 2, 30, 2, 2);
+  q.fillStyle = '#f4f8fd';
+  q.fillRect(mx, 29, 1, 1);
+  q.fillRect(mx - 1, 31, 1, 1);
+  q.fillRect(mx + 1, 31, 1, 1);
+}
+
 function interiorPapaConMesa(q, t) {
   interiorPapa(q, t);
   mesaPapa(q, t);
@@ -295,4 +430,5 @@ function interiorPapaConMesa(q, t) {
 export const INTERIORES = {
   mama: { fondo: interiorMama, delante: null },
   papa: { fondo: interiorPapaConMesa, delante: null },
+  novio: { fondo: interiorNovio, delante: null },
 };

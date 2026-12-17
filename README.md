@@ -37,8 +37,7 @@ Luego abrir `http://localhost:5173`.
 - [x] Rompecabezas de luces (casa de la familia de mamá).
 - [x] Rompecabezas de hielo (casa de la familia de papá).
 - [x] Rompecabezas de regalos deslizantes (casa del novio).
-- [x] Interiores de las casas de la familia de mamá y de papá.
-- [ ] Interior de la casa del novio.
+- [x] Interiores de las tres casas.
 - [ ] Mensajes de cada familiar (en `js/datos.js`, campo `mensaje`).
 - [ ] Mensaje final.
 - [ ] Publicación en GitHub Pages.
