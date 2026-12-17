@@ -92,7 +92,7 @@ export const CASAS = [
       protagonista: { x: 45, y: 154 },
       personas: [
         { id: 'sebastian', nombre: 'Sebastián', x: 36, y: 124, mensaje: '' },
-        { id: 'mamaNovio', nombre: 'Mamá de Sebastián', x: 56, y: 124, mensaje: '' },
+        { id: 'mamaNovio', nombre: 'Olena', x: 56, y: 124, mensaje: '' },
       ],
     },
   },

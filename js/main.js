@@ -5,6 +5,7 @@ import { ANCHO, ALTO, PLAZA, CASAS, MENSAJE_PENDIENTE } from './datos.js';
 import { crearProtagonista } from './sprites.js';
 import { crearSpritesFamilia } from './familia.js';
 import { crearEscenaInterior } from './interior.js';
+import { crearMusica } from './musica.js';
 import {
   crearFondo, crearNevada, dibujarEstrellas, dibujarCasa, dibujarPino,
   dibujarFarol, dibujarArbol, dibujarLucesCamino, altoTecho, PINOS, FAROLES,
@@ -50,6 +51,7 @@ const fondo = crearFondo();
 const nevada = crearNevada(70);
 const sprites = crearProtagonista();
 const spritesFamilia = crearSpritesFamilia();
+const musica = crearMusica();
 
 // --- Progreso ----------------------------------------------------------------
 
@@ -438,6 +440,7 @@ function entrarACasa(casa) {
   escena = 'interior';
   inicioFundido = tiempo;
   intTitulo.textContent = casa.titulo;
+  musica.ambiente('interior');
   document.body.classList.add('en-interior');
   panelInt.hidden = false;
   pista.hidden = true;
@@ -449,6 +452,7 @@ function salirDeCasa() {
   inicioFundido = tiempo;
   interior = null;
   interiorCasa = null;
+  musica.ambiente('afuera');
   document.body.classList.remove('en-interior');
   panelInt.hidden = true;
   pista.hidden = false;
@@ -518,6 +522,7 @@ function cerrarDialogo() {
 
 document.getElementById('empezar').addEventListener('click', () => {
   portada.hidden = true;
+  musica.iniciar();
 });
 
 document.getElementById('dlg-volver').addEventListener('click', () => {
