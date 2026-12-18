@@ -45,6 +45,14 @@ body.en-rompecabezas {
   background: #0f1838;
 }
 
+/* En la celebración final la franja inferior acompaña el oscurecimiento del
+   pueblo (nieve con el mismo velo que aplica el lienzo). */
+@media (max-aspect-ratio: 180/320) {
+  body.en-celebracion {
+    background: linear-gradient(var(--noche) 50%, #6a7080 50%);
+  }
+}
+
 body.en-interior {
   background: #3a2418;
 }
@@ -245,9 +253,47 @@ button {
 }
 
 #dialogo,
-#carta {
+#carta,
+#final {
   position: fixed;
   z-index: 10;
+}
+
+/* Mensaje final: fondo casi transparente para que los fuegos sigan a la
+   vista, y entrada lenta para que se sienta como un momento aparte. */
+#final {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 12, 30, 0.25);
+  animation: aparecer 1.2s ease-out both;
+}
+
+#final .tarjeta {
+  padding: 26px 20px 20px;
+  animation: subir 1.2s ease-out both;
+}
+
+#final h1 {
+  margin: 4px 0 16px;
+  font-size: 34px;
+}
+
+#final .corazones {
+  margin: 0;
+  color: #ef6f8f;
+  font-size: 20px;
+  letter-spacing: 6px;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+@keyframes subir {
+  from { transform: translateY(16px); }
 }
 
 #carta .tarjeta {
@@ -358,5 +404,10 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .tarjeta button:active {
     transform: none;
+  }
+
+  #final,
+  #final .tarjeta {
+    animation: none;
   }
 }

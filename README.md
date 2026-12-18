@@ -30,6 +30,7 @@ Luego abrir `http://localhost:5173`.
 | `js/familia.js` | Sprites de los familiares en pixel art. |
 | `js/interiores.js` | Decorado navideño del interior de cada casa. |
 | `js/interior.js` | Escena del interior: familiares animados, detección de toques y marca de mensajes leídos. |
+| `js/fuegos.js` | Fuegos artificiales de la celebración final, lanzados desde las tres casas. |
 | `js/musica.js` | Música de fondo en bucle con volumen según el ambiente (más bajo dentro de las casas). |
 | `musica/` | Canciones de fondo: `miBurritoSabanero.m4a`, `losPecesEnElRio.m4a` y `antonTiruriruriru.m4a`, en ese orden. |
 
@@ -41,5 +42,5 @@ Luego abrir `http://localhost:5173`.
 - [x] Rompecabezas de regalos deslizantes (casa del novio).
 - [x] Interiores de las tres casas.
 - [ ] Mensajes de cada familiar (en `js/datos.js`, campo `mensaje`).
-- [ ] Mensaje final.
+- [x] Celebración final: fuegos artificiales al salir de la última casa y mensaje de cierre.
 - [ ] Publicación en GitHub Pages.

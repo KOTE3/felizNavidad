@@ -6,9 +6,11 @@ import { crearProtagonista } from './sprites.js';
 import { crearSpritesFamilia } from './familia.js';
 import { crearEscenaInterior } from './interior.js';
 import { crearMusica } from './musica.js';
+import { crearFuegos } from './fuegos.js';
 import {
   crearFondo, crearNevada, dibujarEstrellas, dibujarCasa, dibujarPino,
-  dibujarFarol, dibujarArbol, dibujarLucesCamino, altoTecho, PINOS, FAROLES,
+  dibujarFarol, dibujarArbol, dibujarLucesCamino, dibujarLucesTecho, dibujarLucesArbol,
+  altoTecho, PINOS, FAROLES,
 } from './pueblo.js';
 import { crearRompecabezasLuces } from './rompecabezas/luces.js';
 import { crearRompecabezasHielo } from './rompecabezas/hielo.js';
@@ -18,6 +20,13 @@ const VELOCIDAD = 40; // píxeles lógicos por segundo
 const CLAVE_PROGRESO = 'navidad-casas-visitadas';
 const CLAVE_RESUELTOS = 'navidad-caminos-resueltos';
 const CLAVE_LEIDOS = 'navidad-mensajes-leidos';
+const CLAVE_FINAL = 'navidad-final-visto';
+// Pausa entre el primer cohete y la aparición del mensaje final.
+const ESPERA_MENSAJE_FINAL_MS = 2800;
+// Opacidad máxima del velo oscuro de la celebración y segundos que tarda en
+// alcanzarla.
+const OSCURIDAD_CELEBRACION = 0.55;
+const DURACION_OSCURECER = 1.8;
 const DURACION_FUNDIDO = 0.45; // segundos del fundido al entrar a una casa
 const ARBOL = { x: 90, y: 296 };
 
@@ -52,6 +61,7 @@ const nevada = crearNevada(70);
 const sprites = crearProtagonista();
 const spritesFamilia = crearSpritesFamilia();
 const musica = crearMusica();
+const fuegos = crearFuegos(CASAS);
 
 // --- Progreso ----------------------------------------------------------------
 
@@ -225,8 +235,23 @@ function dibujarEscena(t) {
     { y: pj.y, dibujar: dibujarPersonaje },
   ];
   objetos.sort((a, b) => a.y - b.y).forEach((o) => o.dibujar());
-
   nevada.dibujar(p);
+
+  // Durante la celebración el pueblo se oscurece de forma gradual y todas
+  // las luces navideñas (caminos, techos y árbol) se vuelven a pintar encima
+  // del velo, para que ellas y los fuegos artificiales conserven su brillo.
+  if (inicioCelebracion !== null) {
+    const avance = Math.min(1, (t - inicioCelebracion) / DURACION_OSCURECER);
+    p.fillStyle = `rgba(6,8,22,${OSCURIDAD_CELEBRACION * avance})`;
+    p.fillRect(0, 0, ANCHO, ALTO);
+    CASAS.forEach((c) => {
+      if (encendidoDesde.has(c.id)) dibujarLucesCamino(p, c, t, encendidoDesde.get(c.id), true);
+      dibujarLucesTecho(p, c, t, true);
+    });
+    dibujarLucesArbol(p, ARBOL.x, ARBOL.y, t, true);
+  }
+
+  fuegos.dibujar(p);
 }
 
 // --- Ciclo principal ---------------------------------------------------------------
@@ -251,6 +276,7 @@ function ciclo(ahora) {
   if (escena === 'pueblo') {
     actualizarPersonaje(dt);
     nevada.actualizar(dt);
+    fuegos.actualizar(dt);
     dibujarEscena(tiempo);
   }
 
@@ -295,7 +321,7 @@ let inicioGesto = null;
 let toqueInterior = null;
 
 lienzo.addEventListener('pointerdown', (e) => {
-  if (!portada.hidden || !dialogo.hidden || !carta.hidden) return;
+  if (!portada.hidden || !dialogo.hidden || !carta.hidden || !cartaFinal.hidden) return;
   const { x, y } = aCoordenadasLogicas(e);
   if (escena === 'interior') {
     // La carta se abre al soltar: si se abriera aquí, el clic que el
@@ -458,6 +484,59 @@ function salirDeCasa() {
   pista.hidden = false;
   hud.hidden = false;
   actualizarPista();
+  // La celebración empieza al salir de la última casa, sea cual sea el orden.
+  if (visitadas.size === CASAS.length && !finalVisto) celebrar();
+}
+
+// --- Celebración final ----------------------------------------------------------
+
+const cartaFinal = document.getElementById('final');
+let finalVisto = leerBandera(CLAVE_FINAL);
+let temporizadorFinal = null;
+// Instante en que empezó la celebración (reloj global), o null si no hay.
+let inicioCelebracion = null;
+
+function leerBandera(clave) {
+  try {
+    return localStorage.getItem(clave) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function guardarBandera(clave, valor) {
+  try {
+    if (valor) localStorage.setItem(clave, '1');
+    else localStorage.removeItem(clave);
+  } catch {
+    /* sin almacenamiento disponible */
+  }
+}
+
+function celebrar() {
+  finalVisto = true;
+  guardarBandera(CLAVE_FINAL, true);
+  inicioCelebracion = tiempo;
+  document.body.classList.add('en-celebracion');
+  fuegos.iniciar();
+  temporizadorFinal = setTimeout(() => {
+    cartaFinal.hidden = false;
+    document.getElementById('final-cerrar').focus();
+  }, ESPERA_MENSAJE_FINAL_MS);
+}
+
+function cerrarFinal() {
+  cartaFinal.hidden = true;
+}
+
+document.getElementById('final-cerrar').addEventListener('click', cerrarFinal);
+
+// Si la celebración ya ocurrió en una visita anterior, los fuegos siguen
+// encendidos sobre el pueblo, sin repetir el mensaje.
+if (finalVisto && visitadas.size === CASAS.length) {
+  inicioCelebracion = -Infinity;
+  document.body.classList.add('en-celebracion');
+  fuegos.iniciar();
 }
 
 function abrirCarta(casa, persona) {
@@ -538,6 +617,13 @@ document.getElementById('reiniciar').addEventListener('click', () => {
   leidos.clear();
   encendidoDesde.clear();
   guardarProgreso();
+  clearTimeout(temporizadorFinal);
+  finalVisto = false;
+  guardarBandera(CLAVE_FINAL, false);
+  inicioCelebracion = null;
+  document.body.classList.remove('en-celebracion');
+  fuegos.detener();
+  cartaFinal.hidden = true;
   // El personaje vuelve a la plaza para que el estado sea el de una partida nueva.
   Object.assign(pj, { x: PLAZA.x, y: PLAZA.y, dir: 'abajo', ruta: [], destino: null, en: null });
   actualizarPista();
@@ -545,7 +631,8 @@ document.getElementById('reiniciar').addEventListener('click', () => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (!carta.hidden) cerrarCarta();
+  if (!cartaFinal.hidden) cerrarFinal();
+  else if (!carta.hidden) cerrarCarta();
   else if (!dialogo.hidden) cerrarDialogo();
 });
 

@@ -252,17 +252,7 @@ export function dibujarCasa(p, c, t) {
   p.fillStyle = '#9aa9c2';
   p.fillRect(dx - 2, y + h, dw + 4, 2);
 
-  // Guirnalda de luces bajo el alero.
-  const fase = Math.floor(t * 2.2);
-  let n = 0;
-  for (let lx = x - alero + 2; lx < x + w + alero - 1; lx += 4, n++) {
-    const encendida = (n + fase) % 2 === 0;
-    p.fillStyle = encendida ? COLORES_LUCES[n % 4] : '#4a4a5a';
-    p.fillRect(lx, y + 1, 1, 2);
-    if (encendida && n % 2 === 0) {
-      brillo(p, lx, y + 2, 4, '255,230,170', 0.25);
-    }
-  }
+  dibujarLucesTecho(p, c, t, false);
 
   // Humo de la chimenea, calculado a partir del tiempo para no guardar estado.
   for (let i = 0; i < 5; i++) {
@@ -272,6 +262,25 @@ export function dibujarCasa(p, c, t) {
     const tam = f < 0.5 ? 2 : 3;
     p.fillStyle = `rgba(220,228,242,${(0.55 * (1 - f)).toFixed(2)})`;
     p.fillRect(sx, sy, tam, tam);
+  }
+}
+
+// Guirnalda de luces bajo el alero. Con `soloEncendidas` se omiten las
+// bombillas apagadas: así se puede repintar sobre el velo oscuro de la
+// celebración sin que las apagadas resalten más que el resto del pueblo.
+export function dibujarLucesTecho(p, c, t, soloEncendidas) {
+  const { x, y, w } = c;
+  const alero = 4;
+  const fase = Math.floor(t * 2.2);
+  let n = 0;
+  for (let lx = x - alero + 2; lx < x + w + alero - 1; lx += 4, n++) {
+    const encendida = (n + fase) % 2 === 0;
+    if (!encendida && soloEncendidas) continue;
+    p.fillStyle = encendida ? COLORES_LUCES[n % 4] : '#4a4a5a';
+    p.fillRect(lx, y + 1, 1, 2);
+    if (encendida && n % 2 === 0) {
+      brillo(p, lx, y + 2, 4, '255,230,170', 0.25);
+    }
   }
 }
 
@@ -352,22 +361,7 @@ export function dibujarArbol(p, cx, base, t) {
     p.fillRect(cx + (piso.ancho >> 1) - 3, base - piso.desde, 3, 1);
   });
 
-  const fase = Math.floor(t * 2);
-  lucesArbol.forEach((l, i) => {
-    const encendida = (i + fase) % 3 !== 0;
-    p.fillStyle = encendida ? COLORES_LUCES[l.color] : '#2b3b30';
-    p.fillRect(cx + l.dx, base - l.dy, 1, 1);
-    if (encendida && i % 3 === 0) brillo(p, cx + l.dx, base - l.dy, 4, '255,230,170', 0.3);
-  });
-
-  // Estrella en la punta.
-  const sy = base - 46;
-  p.fillStyle = '#ffe066';
-  p.fillRect(cx - 1, sy - 2, 3, 5);
-  p.fillRect(cx - 3, sy, 7, 1);
-  p.fillStyle = '#fff6c2';
-  p.fillRect(cx, sy, 1, 1);
-  brillo(p, cx, sy, 16, '255,220,120', 0.35 + 0.12 * Math.sin(t * 2.5));
+  dibujarLucesArbol(p, cx, base, t, false);
 
   // Regalos al pie del árbol.
   const regalos = [
@@ -385,6 +379,28 @@ export function dibujarArbol(p, cx, base, t) {
     p.fillRect(r.x, ry + (r.h >> 1), r.w, 1);
     p.fillRect(r.x + (r.w >> 1) - 1, ry - 1, 3, 1);
   });
+}
+
+// Luces y estrella del árbol de la plaza; `soloEncendidas` cumple la misma
+// función que en dibujarLucesTecho.
+export function dibujarLucesArbol(p, cx, base, t, soloEncendidas) {
+  const fase = Math.floor(t * 2);
+  lucesArbol.forEach((l, i) => {
+    const encendida = (i + fase) % 3 !== 0;
+    if (!encendida && soloEncendidas) return;
+    p.fillStyle = encendida ? COLORES_LUCES[l.color] : '#2b3b30';
+    p.fillRect(cx + l.dx, base - l.dy, 1, 1);
+    if (encendida && i % 3 === 0) brillo(p, cx + l.dx, base - l.dy, 4, '255,230,170', 0.3);
+  });
+
+  // Estrella en la punta.
+  const sy = base - 46;
+  p.fillStyle = '#ffe066';
+  p.fillRect(cx - 1, sy - 2, 3, 5);
+  p.fillRect(cx - 3, sy, 7, 1);
+  p.fillStyle = '#fff6c2';
+  p.fillRect(cx, sy, 1, 1);
+  brillo(p, cx, sy, 16, '255,220,120', 0.35 + 0.12 * Math.sin(t * 2.5));
 }
 
 // ---------------------------------------------------------------------------
@@ -416,7 +432,7 @@ function puntosGuirnalda(camino) {
 
 const cacheGuirnaldas = new Map();
 
-export function dibujarLucesCamino(p, casa, t, desde) {
+export function dibujarLucesCamino(p, casa, t, desde, soloEncendidas = false) {
   if (!cacheGuirnaldas.has(casa.id)) cacheGuirnaldas.set(casa.id, puntosGuirnalda(casa.camino));
   const puntos = cacheGuirnaldas.get(casa.id);
   const transcurrido = t - desde;
@@ -426,8 +442,11 @@ export function dibujarLucesCamino(p, casa, t, desde) {
     const orden = i >> 1;
     if (transcurrido < orden * RETRASO_POR_BOMBILLA) return;
     const encendida = (orden + fase) % 3 !== 0;
-    p.fillStyle = '#2d6b45';
-    p.fillRect(pt.x, pt.y + 2, 1, 1);
+    if (soloEncendidas && !encendida) return;
+    if (!soloEncendidas) {
+      p.fillStyle = '#2d6b45';
+      p.fillRect(pt.x, pt.y + 2, 1, 1);
+    }
     p.fillStyle = encendida ? COLORES_LUCES[orden % 4] : '#5a6078';
     p.fillRect(pt.x, pt.y, 1, 2);
     if (encendida && orden % 2 === 0) brillo(p, pt.x, pt.y + 1, 5, '255,225,160', 0.28);
