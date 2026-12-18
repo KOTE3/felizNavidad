@@ -31,7 +31,7 @@ Luego abrir `http://localhost:5173`.
 | `js/interiores.js` | Decorado navideño del interior de cada casa. |
 | `js/interior.js` | Escena del interior: familiares animados, detección de toques y marca de mensajes leídos. |
 | `js/musica.js` | Música de fondo en bucle con volumen según el ambiente (más bajo dentro de las casas). |
-| `musica/` | Canciones de fondo: `miBurritoSabanero.m4a` y `antonTiruriruriru.m4a`, en ese orden. |
+| `musica/` | Canciones de fondo: `miBurritoSabanero.m4a`, `losPecesEnElRio.m4a` y `antonTiruriruriru.m4a`, en ese orden. |
 
 ## Estado
 
