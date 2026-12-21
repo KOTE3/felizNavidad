@@ -1,5 +1,5 @@
 // Punto de entrada: configuración del lienzo, ciclo de juego, entrada táctil
-// e interfaz (portada, pista y diálogos).
+// e interfaz (portada y diálogos).
 
 import { ANCHO, ALTO, PLAZA, CASAS, MENSAJE_PENDIENTE } from './datos.js';
 import { crearProtagonista } from './sprites.js';
@@ -148,7 +148,6 @@ function irA(casa) {
   pj.ruta = [...rutaHaciaPlaza(), ...casa.camino.slice(1)];
   pj.destino = casa;
   pj.en = null;
-  actualizarPista();
 }
 
 function volverAPlaza() {
@@ -156,7 +155,6 @@ function volverAPlaza() {
   pj.ruta = rutaHaciaPlaza();
   pj.destino = 'plaza';
   pj.en = null;
-  actualizarPista();
 }
 
 function llegar() {
@@ -171,7 +169,6 @@ function llegar() {
     entrarACasa(casa);
   }
   pj.destino = null;
-  actualizarPista();
 }
 
 function actualizarPersonaje(dt) {
@@ -403,7 +400,6 @@ const portada = document.getElementById('portada');
 const dialogo = document.getElementById('dialogo');
 const dlgTitulo = document.getElementById('dlg-titulo');
 const dlgMiembros = document.getElementById('dlg-miembros');
-const pista = document.getElementById('pista');
 const hud = document.getElementById('hud');
 const panelRq = document.getElementById('panel-rq');
 const rqNivel = document.getElementById('rq-nivel');
@@ -442,7 +438,6 @@ function abrirRompecabezas(casa) {
   escena = 'rompecabezas';
   document.body.classList.add('en-rompecabezas');
   panelRq.hidden = false;
-  pista.hidden = true;
   hud.hidden = true;
 }
 
@@ -452,20 +447,19 @@ function cerrarRompecabezas() {
   rompecabezas = null;
   casaRompecabezas = null;
   panelRq.hidden = true;
-  pista.hidden = false;
   hud.hidden = false;
-  actualizarPista();
 }
 
 // --- Interior de las casas ----------------------------------------------------
 
 const panelInt = document.getElementById('panel-int');
-const intTitulo = document.getElementById('int-titulo');
 const carta = document.getElementById('carta');
 const cartaNombre = document.getElementById('carta-nombre');
 const cartaTexto = document.getElementById('carta-texto');
+// El interior no muestra título ni instrucciones; el recuadro superior solo
+// aparece para el aviso del álbum.
+const intAviso = document.getElementById('int-aviso');
 const intAyuda = document.getElementById('int-ayuda');
-const AYUDA_INTERIOR = 'Toca a cada uno para leer su mensaje';
 let interiorCasa = null;
 
 // Las casas que aún no tienen interior siguen mostrando el diálogo simple.
@@ -478,13 +472,11 @@ function entrarACasa(casa) {
   interior = crearEscenaInterior({ casa, spritesFamilia, protagonista: sprites, leidos });
   escena = 'interior';
   inicioFundido = tiempo;
-  intTitulo.textContent = casa.titulo;
-  intAyuda.textContent = AYUDA_INTERIOR;
+  intAviso.hidden = true;
   avisoAlbumDado = false;
   musica.ambiente('interior');
   document.body.classList.add('en-interior');
   panelInt.hidden = false;
-  pista.hidden = true;
   hud.hidden = true;
 }
 
@@ -496,9 +488,7 @@ function salirDeCasa() {
   musica.ambiente('afuera');
   document.body.classList.remove('en-interior');
   panelInt.hidden = true;
-  pista.hidden = false;
   hud.hidden = false;
-  actualizarPista();
   // La celebración empieza al salir de la última casa, sea cual sea el orden.
   if (visitadas.size === CASAS.length && !finalVisto) celebrar();
 }
@@ -642,6 +632,7 @@ function intentarSalir() {
     avisoAlbumDado = true;
     interior.enfocarAlbum();
     intAyuda.textContent = 'Antes de irte… hay un álbum esperándote ✨';
+    intAviso.hidden = false;
     return;
   }
   salirDeCasa();
@@ -656,18 +647,6 @@ carta.addEventListener('click', (e) => {
 document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());
 document.getElementById('rq-salir').addEventListener('click', cerrarRompecabezas);
 rqReiniciar.addEventListener('click', () => rompecabezas?.reiniciar?.());
-
-function actualizarPista() {
-  if (pj.ruta.length) {
-    pista.textContent = 'Caminando…';
-  } else if (visitadas.size === CASAS.length) {
-    pista.textContent = '¡Visitaste las tres casas!';
-  } else if (pj.en) {
-    pista.textContent = 'Toca otra casa o el árbol para volver';
-  } else {
-    pista.textContent = 'Toca una casa para ir';
-  }
-}
 
 function abrirDialogo(casa) {
   dlgTitulo.textContent = casa.titulo;
@@ -714,7 +693,6 @@ document.getElementById('reiniciar').addEventListener('click', () => {
   cartaFinal.hidden = true;
   // El personaje vuelve a la plaza para que el estado sea el de una partida nueva.
   Object.assign(pj, { x: PLAZA.x, y: PLAZA.y, dir: 'abajo', ruta: [], destino: null, en: null });
-  actualizarPista();
 });
 
 document.addEventListener('keydown', (e) => {
@@ -732,4 +710,3 @@ document.addEventListener('keydown', (e) => {
   else if (!dialogo.hidden) cerrarDialogo();
 });
 
-actualizarPista();

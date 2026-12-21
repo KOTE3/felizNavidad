@@ -539,13 +539,15 @@ function interiorNovio(q, t) {
   q.fillRect(14, 112, 62, 32);
   q.fillStyle = '#f1e6d2';
   q.fillRect(16, 114, 58, 28);
+  // Dos filas de crucecitas rojas escalonadas, centradas en el tapete
+  // (centro en x = 45) y siempre dentro del área crema.
   q.fillStyle = '#c23b3b';
-  for (let x = 20; x < 72; x += 8) {
-    q.fillRect(x, 117, 3, 1);
-    q.fillRect(x + 1, 116, 1, 3);
-    q.fillRect(x + 4, 138, 3, 1);
-    q.fillRect(x + 5, 137, 1, 3);
-  }
+  const cruz = (cx, cy) => {
+    q.fillRect(cx - 1, cy, 3, 1);
+    q.fillRect(cx, cy - 1, 1, 3);
+  };
+  for (let cx = 21; cx <= 69; cx += 8) cruz(cx, 117);
+  for (let cx = 25; cx <= 65; cx += 8) cruz(cx, 138);
 
   ventana(q, 6, 30, 16, 22, t);
 
