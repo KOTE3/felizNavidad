@@ -327,7 +327,8 @@ lienzo.addEventListener('pointerdown', (e) => {
     // La carta se abre al soltar: si se abriera aquí, el clic que el
     // navegador genera al levantar el dedo caería sobre el fondo de la
     // carta y la cerraría de inmediato.
-    toqueInterior = { x, y };
+    toqueInterior = { x, y, ultimoX: x };
+    lienzo.setPointerCapture?.(e.pointerId);
     return;
   }
   if (escena === 'rompecabezas') {
@@ -375,6 +376,14 @@ lienzo.addEventListener('pointerup', (e) => {
 });
 
 lienzo.addEventListener('pointermove', (e) => {
+  // En salas anchas el arrastre horizontal desplaza la cámara; si el gesto
+  // supera el umbral, al soltar no se interpreta como toque.
+  if (escena === 'interior' && toqueInterior) {
+    const { x } = aCoordenadasLogicas(e);
+    interior.desplazar(x - toqueInterior.ultimoX);
+    toqueInterior.ultimoX = x;
+    return;
+  }
   if (escena !== 'rompecabezas' || !inicioGesto || !rompecabezas.arrastrar) return;
   const { x, y } = aCoordenadasLogicas(e);
   rompecabezas.arrastrar(x, y);
@@ -544,25 +553,70 @@ function abrirCarta(casa, persona) {
   leidos.add(`${casa.id}:${persona.id}`);
   guardarProgreso();
   cartaNombre.textContent = persona.nombre;
-  cartaTexto.textContent = persona.mensaje || MENSAJE_PENDIENTE;
+  if (persona.mensaje?.cartas) mostrarCajita(persona.mensaje);
+  else cartaTexto.textContent = persona.mensaje || MENSAJE_PENDIENTE;
   carta.hidden = false;
   cartaAbiertaEn = performance.now();
-  document.getElementById('carta-cerrar').focus();
+  // El foco va al botón Cerrar sin desplazar la tarjeta: los mensajes largos
+  // deben empezar a leerse desde arriba.
+  document.getElementById('carta-cerrar').focus({ preventScroll: true });
+  carta.querySelector('.tarjeta').scrollTop = 0;
+}
+
+// Mensajes múltiples: primero el saludo y la lista de títulos; al elegir
+// uno se muestra su texto con un botón para volver a la lista.
+function mostrarCajita(cajita) {
+  const saludo = document.createElement('p');
+  saludo.textContent = cajita.saludo;
+  const lista = document.createElement('div');
+  lista.className = 'cajita';
+  cajita.cartas.forEach((c) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = c.titulo;
+    boton.addEventListener('click', () => mostrarCartaDeCajita(cajita, c));
+    lista.append(boton);
+  });
+  cartaTexto.replaceChildren(saludo, lista);
+  cartaTexto.parentElement.scrollTop = 0;
+}
+
+function mostrarCartaDeCajita(cajita, c) {
+  const titulo = document.createElement('h3');
+  titulo.textContent = c.titulo;
+  const texto = document.createElement('p');
+  texto.textContent = c.texto;
+  const volver = document.createElement('button');
+  volver.type = 'button';
+  volver.className = 'cajita-volver';
+  volver.textContent = '← Ver los otros mensajes';
+  volver.addEventListener('click', () => mostrarCajita(cajita));
+  cartaTexto.replaceChildren(titulo, texto, volver);
+  cartaTexto.parentElement.scrollTop = 0;
 }
 
 function cerrarCarta() {
   carta.hidden = true;
 }
 
-// Algunos navegadores móviles entregan el clic del mismo toque que abrió la
-// carta al elemento que quedó encima; se ignora el cierre en ese instante.
+// Los navegadores móviles entregan el clic del mismo toque que abrió la carta
+// al elemento que quedó bajo el dedo: el fondo, el botón Cerrar (en cartas
+// cortas cae justo sobre los familiares del centro) o un título de la cajita.
+// Durante ese instante se descarta cualquier clic dentro de la carta.
 const PROTECCION_CIERRE_MS = 350;
 let cartaAbiertaEn = 0;
+
+carta.addEventListener('click', (e) => {
+  if (performance.now() - cartaAbiertaEn < PROTECCION_CIERRE_MS) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, true);
 
 document.getElementById('int-salir').addEventListener('click', salirDeCasa);
 document.getElementById('carta-cerrar').addEventListener('click', cerrarCarta);
 carta.addEventListener('click', (e) => {
-  if (e.target === carta && performance.now() - cartaAbiertaEn > PROTECCION_CIERRE_MS) cerrarCarta();
+  if (e.target === carta) cerrarCarta();
 });
 
 document.getElementById('rq-pista').addEventListener('click', () => rompecabezas?.pista());
@@ -630,6 +684,10 @@ document.getElementById('reiniciar').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (escena === 'interior' && carta.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    interior.desplazar(e.key === 'ArrowLeft' ? 30 : -30);
+    return;
+  }
   if (e.key !== 'Escape') return;
   if (!cartaFinal.hidden) cerrarFinal();
   else if (!carta.hidden) cerrarCarta();

@@ -61,17 +61,55 @@ export const CASAS = [
         { cols: 8, filas: 9, obstaculos: 14, minimo: 6 },
       ],
     },
-    // La mesa servida está contra la pared del fondo; la familia se para
-    // delante en dos filas para que todos se vean completos.
+    // Familia numerosa: la sala mide el doble del ancho visible y la cámara
+    // se desplaza deslizando el dedo. La mesa servida está contra la pared
+    // del fondo; la familia se para delante en dos filas para verse completa.
     interior: {
-      protagonista: { x: 55, y: 156 },
+      ancho: 180,
+      protagonista: { x: 90, y: 156 },
       personas: [
-        { id: 'abuela', nombre: 'Abuela', x: 24, y: 120, mensaje: '' },
-        { id: 'abuelo', nombre: 'Abuelo', x: 45, y: 119, mensaje: '' },
-        { id: 'papa', nombre: 'Papá', x: 66, y: 120, mensaje: '' },
-        { id: 'karol', nombre: 'Tía Karol', x: 14, y: 142, mensaje: '' },
-        { id: 'santiago', nombre: 'Santiago', x: 34, y: 147, mensaje: '' },
-        { id: 'martina', nombre: 'Martina', x: 77, y: 141, mensaje: '' },
+        // Tío Fercho y Nerea aparecen juntos, de la mano; el mensaje es de él.
+        { id: 'ferchoNerea', nombre: 'Tío Fercho', x: 44, y: 120, mensaje: [
+          'Hola Natica, aquí su Tío Fercho. Tenemos la oportunidad de enviarle un mensajito y yo por mi parte quiero expresarle lo mucho que usted es y ha sido para la familia Legarda Garzón. Llegaste a nuestras vidas de sorpresa, pero qué sorpresa más linda la que nos diste. Eras muy linda cuando pequeñita (ahora más, que quede claro), y nos dabas mucha alegría en nuestros días; siempre estábamos felices de tenerla en nuestra casa.',
+          'Recuerdo que le pedíamos el carro al abuelo para ir por usted y su mamá, y poder pasar tiempo con ustedes en casa. Hubo una época, de pequeñita, en que también era muy lindo verla porque era un retrato de la mamá Tere, muy linda.',
+          'Usted, mamita, fue la primera en llegar a nuestras vidas: convirtió a mis papás en abuelos, y a nosotros también nos convirtió en tíos. Desde allí, mamita, nos cambió la vida y empezamos a vivirla de manera diferente. Teníamos una pequeñita en nuestra casa que nos daba luz, alegría y amor. Mil historias y recuerdos a través de los años, que se han quedado en nuestros corazones como un tesoro preciado.',
+          'Ahora de grande no es distinto, sigues llenando nuestra vida de amor. Aunque vivimos lejos, y muchas veces me siento mal de no estar allí, el estar lejos no quita que siempre esté cerca de corazón, ya que mi ser y mi vida giran alrededor de todos ustedes.',
+          'La vida nos premió con su existencia, y mija, de corazón le deseo lo mejor. Mientras Dios lo permita estaremos junto a usted, y usted es lo más bonito que mi hermano nos dejó aquí en la tierra. Lo es todo para nosotros, mamita, y siempre estaremos todos aquí para lo que necesite. Es y será nuestra luz. La queremos mucho, mija.',
+        ].join('\n\n') },
+        { id: 'abuela', nombre: 'Abuela', x: 74, y: 120, mensaje: [
+          'Nática de mi vida, sabe que siempre será nuestra chiquita.',
+          'Usted es una personita muy especial en nuestras vidas y me siento muy orgullosa de todo lo que ha logrado; siempre será un pedacito de mi corazón.',
+          'La amo, bendiciones mijita.',
+        ].join('\n\n') },
+        { id: 'abuelo', nombre: 'Abuelo', x: 96, y: 119, mensaje: 'Natica, nunca dude de lo mucho que la quiero. Camine con valentía, incluso cuando el camino sea difícil. Confíe en usted, cuide sus sueños y recuerde lo especial que es. Tiene fuerza para superar los retos y un corazón capaz de lograr cosas hermosas. Siga adelante y no olvide que le ofrecemos todo el respaldo que necesite.' },
+        { id: 'johis', nombre: 'Tía Johis', x: 118, y: 120, mensaje: [
+          'Princesita, mi Natis, quiero que sepas lo orgullosa que me siento de ti. No hay palabras suficientes para expresar todo el amor que te tengo y lo importante que eres en mi vida.',
+          'Tú me convertiste en tía. Mi hermano me dio el privilegio de conocerte de primera; aunque tenía celos, pues yo también era chiquita, jajaja, desde el momento en que llegaste todo cambió en nuestras vidas. Llegaste para llenarlas de alegría, de ternura y de un amor que no sabíamos que nos faltaba. Desde entonces, cada sonrisa tuya, cada logro, cada pequeño momento compartido se ha vuelto un recuerdo invaluable para mí y para todos nosotros.',
+          'Has vivido muchas cosas, muchos procesos, y en cada etapa has demostrado una fuerza y una bondad que me llenan de admiración. Me enorgullece ver la persona que eres: alguien con un corazón enorme, con sueños grandes y con una luz propia que ilumina a quienes te rodeamos.',
+          'Te quiero con todo mi corazón, y deseo que nunca dudes de lo valiosa que eres. Confía en ti, persigue lo que te haga feliz. Aquí estaremos para cuando nos necesites, en todo y para todo.',
+          'Con todo mi amor y mi orgullo.',
+        ].join('\n\n') },
+        { id: 'tioNere', nombre: 'Tío Nere', x: 140, y: 120, mensaje: [
+          'Hola Natica,',
+          'Te mando muchos abracitos desde Gran Canaria, al sol 😊',
+          'Tu tío siempre te tiene presente y te queremos mucho. ¡Disfruta la sorpresa! 🥰',
+        ].join('\n\n') },
+        // Tía Karol guarda varios mensajes en una cajita: la carta muestra
+        // primero los títulos y luego el mensaje elegido.
+        { id: 'karol', nombre: 'Tía Karol', x: 28, y: 142, mensaje: {
+          saludo: '¡Hola, mi Natis!',
+          cartas: [
+            { titulo: '💛 Eres mi mayor alegría', texto: 'Mi Natis, eres uno de los regalos más lindos que Dios me ha dado, y no me canso de agradecerle por ti. Te amo con todo mi corazón, y ese amor no cambia con nada: ni con tus aciertos, ni con tus tropiezos, ni con la distancia. Pase lo que pase, aquí me tienes. Siempre.\n\nTe amo, Natis. — Tía Karol 💛' },
+            { titulo: '👑 Única, valiosa y con grandes planes', texto: 'Mi Natis, no eres un error ni una más: eres única, valiosa y obra maravillosa de Dios. Camina con la frente en alto, princesa. Dios tiene grandes planes para ti, y en cada uno de ellos cuentas conmigo.\n\nTe amo, Natis. — Tía Karol 💛' },
+            { titulo: '🫂 Día difícil', texto: 'Mi Natis, si hoy el corazón está arrugado, quiero que sientas mi abrazo, aunque estemos lejos. Llora si lo necesitas, pero no olvides que Dios te sostiene y que yo te quiero muchísimo. Esto también va a pasar, y mientras tanto no estás sola: cuentas conmigo.\n\nTe amo, Natis. — Tía Karol 💛' },
+            { titulo: '🧭 Un consejo', texto: 'Mi Natis, cuando no sepas qué hacer, respira y ve despacio, un paso a la vez. Confía en Dios de todo corazón, pídele dirección y deja que Él te muestre el camino. Y llámame, que juntas lo pensamos. Cuentas conmigo, siempre.\n\nTe amo, Natis. — Tía Karol 💛' },
+            { titulo: '🌅 Hoy es tu día para brillar', texto: 'Buenos días, mi Natis hermosa. Hoy es un día nuevo y Dios te lo regala entero para que brilles. Yo me levanté pensando en ti y pidiéndole que te cuide, te guíe y te llene de alegría. Ve por este día con la frente en alto, y recuerda que conmigo cuentas siempre.\n\nTe amo, Natis. — Tía Karol 💛' },
+            { titulo: '🌙 Descansa, que aquí estoy contigo', texto: 'Mi Natis, ya hiciste suficiente por hoy. Suelta lo que pesó y descansa tranquila, que Dios cuida tus sueños. Te mando un abrazo grande y una oración para que duermas bien. Te quiero mucho, y mañana, igual que hoy, cuentas conmigo.\n\nTe amo, Natis. — Tía Karol 💛' },
+          ],
+        } },
+        { id: 'santiago', nombre: 'Santiago', x: 56, y: 147, mensaje: 'Hermanita, te amo mucho. Te quiero demasiado. ¿Cuándo vienes a Pasto? Me traes un regalito.' },
+        { id: 'martina', nombre: 'Martina', x: 124, y: 141, mensaje: 'Hermanita NATI, te quiero muchísimo, y habla un poquito más.' },
+        { id: 'abby', nombre: 'Abby', x: 150, y: 143, mensaje: '' },
       ],
     },
   },

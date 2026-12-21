@@ -1,5 +1,6 @@
 // Sprites de los familiares, de frente, dibujados a partir de fotografías de
-// referencia. Todos miden 12 px de ancho; la altura varía según la edad.
+// referencia. Todos miden 12 px de ancho (las parejas, 24); la altura varía
+// según la edad.
 // Claves de paleta compartidas:
 //   h/H cabello y sombra o canas · s piel · y cejas · e ojos · o boca
 //   w dientes · m mejillas · g barba · t/T prenda superior y sombra
@@ -141,16 +142,101 @@ export const FAMILIA = {
   },
 
   // Casa de la familia de papá -------------------------------------------------
-  papa: {
+  // Pelo ondulado a los hombros, aretes dorados y vestido rosado.
+  nerea: {
     paleta: {
-      ...BASE, h: '#2e2622', H: '#8a8580', s: '#e0b48e', y: '#2e2622', g: '#a89a8f',
-      t: '#2f5f8f', T: '#244a70', u: '#1e2a45', p: '#2f3545', b: '#2a2a2a',
+      ...BASE, h: '#3a2620', s: '#ecc4a4', y: '#3a2620', a: '#d9a93a',
+      t: '#c97a80', T: '#a8606a', b: '#6a5a4a',
     },
     filas: [
       '...hhhhhh...',
       '..hhhhhhhh..',
-      '..HhhhhhhhH.',
-      '..HssssssH..',
+      '.hhhssssshh.',
+      '.hsyyssyysh.',
+      '.hssessessh.',
+      '.hssessessh.',
+      '.hsowwwwosh.',
+      'hassoooossah',
+      '..h.ssss.h..',
+      '....ssss....',
+      '..tttttttt..',
+      '.stttttttts.',
+      '.stTttttTts.',
+      '.stttttttts.',
+      '..tTttttTtss',
+      '..tttttttt..',
+      '...ss..ss...',
+      '...ss..ss...',
+      '...bb..bb...',
+    ],
+  },
+  // Pelo corto oscuro, camisa rosada y bermuda beige.
+  fercho: {
+    paleta: {
+      ...BASE, h: '#1f1a1c', s: '#d9a87f', y: '#1f1a1c',
+      t: '#f2a7b3', T: '#d98a98', k: '#fbd3da', p: '#c9b48f', b: '#4a4f55',
+    },
+    filas: [
+      '...hhhhhh...',
+      '..hhhhhhhh..',
+      '..hhhhhhhh..',
+      '..hssssssh..',
+      '..syyssyys..',
+      '.sssessesss.',
+      '..ssessess..',
+      '..sowwwwos..',
+      '...soooos...',
+      '....ssss....',
+      '.tttkkkkttt.',
+      'tttttttttttt',
+      'ttTtttttTttt',
+      'tttttttttttt',
+      'ssTttttttTss',
+      '..pppppppp..',
+      '..ppp..ppp..',
+      '..ss....ss..',
+      '..bb....bb..',
+    ],
+  },
+  // Pelo largo ondulado con puntas más claras, blusa crema y collar.
+  johis: {
+    paleta: {
+      ...BASE, h: '#4a2a1e', H: '#7a4a30', s: '#e2b38e', y: '#3a2018', a: '#e8e4dc',
+      t: '#efe6d4', T: '#d8ccb4', p: '#3a3f55', b: '#5a3a2a',
+    },
+    filas: [
+      '...hhhhhh...',
+      '..hhhhhhhh..',
+      '.hhhssssshh.',
+      '.hsyyssyysh.',
+      '.hssessessh.',
+      '.hssessessh.',
+      'hhsowwwwoshh',
+      'hhssoooosshh',
+      'hhhhsssshhhh',
+      'hhtttatttthh',
+      'hHttttttttHh',
+      'hHttttttttHh',
+      'HstTttttTtsH',
+      '.stttttttts.',
+      '..tttttttt..',
+      '..pppppppp..',
+      '..ppp..ppp..',
+      '..ppp..ppp..',
+      '..bbb..bbb..',
+    ],
+  },
+  // Pelo oscuro despeinado, barba y saco verde azulado.
+  tioNere: {
+    paleta: {
+      ...BASE, h: '#241a16', s: '#d0a07a', y: '#241a16', g: '#2a1f1a',
+      t: '#2f6f7a', T: '#24565e', p: '#3a3d45', b: '#2a2a2a',
+    },
+    filas: [
+      '..hhhhhhh...',
+      '.hhhhhhhhh..',
+      '.hhhhhhhhhh.',
+      '..hssssssh..',
       '..syyssyys..',
       '.sssessesss.',
       '..ssessess..',
@@ -158,21 +244,42 @@ export const FAMILIA = {
       '..ggsoosgg..',
       '...gggggg...',
       '....ssss....',
-      '.tttuuuuttt.',
-      'ttttuuuutttt',
-      'TTTTTuuTTTTT',
-      'tttttuuttttt',
-      'TTTTTuuTTTTT',
+      '.tttttttttt.',
+      'tttttttttttt',
+      'tTttttttttTt',
+      'tTttttttttTt',
       'ssttttttttss',
       '..pppppppp..',
       '..ppp..ppp..',
       '..bbb..bbb..',
     ],
   },
+  // Yorkshire de frente: cabeza dorada, lomo negro, moño rosado y arnés.
+  abby: {
+    paleta: {
+      e: '#1a1414', c: '#b8793a', C: '#8a5428', k: '#2a2420', n: '#1a1414',
+      r: '#d6283a', w: '#f4f1e6', m: '#ff8fd0',
+    },
+    filas: [
+      '.C...mm...C.',
+      '.Cc.cmmc.cC.',
+      '.CccccccccC.',
+      '.cceccccecc.',
+      '..cccnnccc..',
+      '..cCccccCc..',
+      '..rwrwrwrw..',
+      '.kkcccccckk.',
+      '.kkcccccckk.',
+      '..kc.cc.ck..',
+      '..cc.cc.cc..',
+    ],
+  },
+  // Sostiene una cajita de regalo: guarda varios mensajes con título.
   karol: {
     paleta: {
       ...BASE, h: '#2a1c16', s: '#d8a47c', y: '#2a1c16', a: '#d9a93a',
       t: '#f6f3ee', T: '#dcd6cc', p: '#3a3f55', b: '#5a3a2a',
+      r: '#d6283a', R: '#a81e2c', q: '#ffd23f',
     },
     filas: [
       '...hhhhhh...',
@@ -186,11 +293,11 @@ export const FAMILIA = {
       'hhssoooosshh',
       'hahssssssahh',
       'hhhtssssthhh',
-      'httttsstttth',
-      'tttttttttttt',
+      'httttqqtttth',
+      'tttrrqqrrttt',
+      'tTsrrqqrrsTt',
+      'tTsRRqqRRsTt',
       'tTttttttttTt',
-      'tTttttttttTt',
-      'ssttttttttss',
       '..pppppppp..',
       '..ppp..ppp..',
       '..bbb..bbb..',
@@ -286,8 +393,8 @@ export const FAMILIA = {
       '..hssssssh..',
       '.sssessesss.',
       '..ssessess..',
-      '..ssossoss..',
-      '...ssooss...',
+      '..sowwwwos..',
+      '...soooos...',
       '..kkkkkkkk..',
       '.tttttttttt.',
       '.stttttttts.',
@@ -356,8 +463,26 @@ export const FAMILIA = {
   },
 };
 
+// Parejas que aparecen juntas en un solo sprite (izquierda, derecha). Las
+// manos de ambos quedan en la misma fila y se tocan en el borde común.
+const PAREJAS = {
+  ferchoNerea: ['nerea', 'fercho'],
+};
+
+function unirPareja(izq, der) {
+  const lienzo = document.createElement('canvas');
+  lienzo.width = izq.width + der.width;
+  lienzo.height = Math.max(izq.height, der.height);
+  const q = lienzo.getContext('2d');
+  q.drawImage(izq, 0, lienzo.height - izq.height);
+  q.drawImage(der, izq.width, lienzo.height - der.height);
+  return lienzo;
+}
+
 export function crearSpritesFamilia() {
-  return Object.fromEntries(
+  const sprites = Object.fromEntries(
     Object.entries(FAMILIA).map(([id, { filas, paleta }]) => [id, crearSprite(filas, paleta)]),
   );
+  for (const [id, [izq, der]] of Object.entries(PAREJAS)) sprites[id] = unirPareja(sprites[izq], sprites[der]);
+  return sprites;
 }

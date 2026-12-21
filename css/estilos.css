@@ -240,6 +240,51 @@ button {
   text-align: left;
 }
 
+#carta-texto p {
+  margin: 0 0 12px;
+}
+
+#carta-texto h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+/* Lista de títulos de los mensajes múltiples (cajita de regalo). */
+.cajita {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tarjeta .cajita button,
+.tarjeta .cajita-volver {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid #d9cdb6;
+  border-radius: 10px;
+  background: #fff8ec;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  font-weight: 600;
+  white-space: normal;
+  box-shadow: 0 3px 0 #d9cdb6;
+}
+
+.tarjeta .cajita button:active,
+.tarjeta .cajita-volver:active {
+  background: #f3e6cf;
+  box-shadow: 0 1px 0 #d9cdb6;
+}
+
+.tarjeta .cajita-volver {
+  margin-bottom: 12px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
 /* Portada y diálogos comparten el mismo estilo de tarjeta de papel. */
 #portada,
 #carta,
