@@ -33,14 +33,17 @@ export const CASAS = [
     rompecabezas: { tipo: 'luces', niveles: [{ tam: 4 }, { tam: 5 }] },
     // Interior: posiciones en el lienzo de 90 x 160 (y = punto de apoyo de
     // los pies). El sprite de cada persona se define en js/familia.js.
+    // Sala del doble del ancho visible, como la de la familia de papá: la
+    // familia se reúne delante de la mesa servida.
     interior: {
-      protagonista: { x: 45, y: 154 },
+      ancho: 180,
+      protagonista: { x: 100, y: 156 },
       personas: [
-        { id: 'mama', nombre: 'Mamá', x: 33, y: 118, mensaje: '' },
-        { id: 'vladimir', nombre: 'Vladmir', x: 52, y: 117, mensaje: '' },
-        { id: 'isabela', nombre: 'Isabela', x: 20, y: 136, mensaje: '' },
-        { id: 'albertoSimon', nombre: 'Alberto Simón', x: 45, y: 133, mensaje: '' },
-        { id: 'jose', nombre: 'Jose', x: 70, y: 137, mensaje: '' },
+        { id: 'mama', nombre: 'Mamá', x: 90, y: 118, mensaje: 'Hija, me siento muy orgullosa de todos tus logros. Sigue adelante, que siempre estaré allí para apoyarte.' },
+        { id: 'vladimir', nombre: 'Vladimir', x: 110, y: 117, mensaje: 'Quiero que sepas que creo mucho en ti y en todo lo que eres capaz de lograr. La vida no siempre será fácil, pero nunca dudes de tus capacidades. Sigue adelante, lucha por tus sueños.' },
+        { id: 'isabela', nombre: 'Isabela', x: 70, y: 137, mensaje: 'Hermana, quiero que sepas que eres muy importante para mí. Eres mi ejemplo a seguir.' },
+        { id: 'albertoSimon', nombre: 'Alberto Simón', x: 106, y: 135, mensaje: 'Aunque no pueda acompañarte en todas tus aventuras, siempre tienes un lugar en mi corazón.' },
+        { id: 'jose', nombre: 'Jose', x: 128, y: 138, mensaje: 'Natalia de las Lomas, te quiero mucho y te admiro por todo lo que has logrado. Siempre puedes contar conmigo.' },
       ],
     },
   },
@@ -123,7 +126,7 @@ export const CASAS = [
         } },
         { id: 'santiago', nombre: 'Santiago', x: 56, y: 147, mensaje: 'Hermanita, te amo mucho. Te quiero demasiado. ¿Cuándo vienes a Pasto? Me traes un regalito.' },
         { id: 'martina', nombre: 'Martina', x: 124, y: 141, mensaje: 'Hermanita NATI, te quiero muchísimo, y habla un poquito más.' },
-        { id: 'abby', nombre: 'Abby', x: 150, y: 143, mensaje: '' },
+        { id: 'abby', nombre: 'Abby', x: 150, y: 143, mensaje: '¡Guau, guau! ¡Guau! 🐾' },
       ],
     },
   },

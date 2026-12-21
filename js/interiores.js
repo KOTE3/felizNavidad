@@ -100,87 +100,209 @@ function guirnalda(q, x0, x1, y, t, caida = 3) {
 
 // ---------------------------------------------------------------------------
 // Casa de la familia de mamá: sala cálida con papel de colgadura rojo,
-// chimenea encendida con medias y árbol junto a la ventana.
+// chimenea encendida con medias, árbol junto a la ventana y mesa servida.
 // ---------------------------------------------------------------------------
 
-function interiorMama(q, t) {
+// Sala más ancha que la pantalla (la cámara se desplaza): chimenea y árbol a
+// la izquierda, mesa servida al centro bajo el ventanal y regalos a la derecha.
+function interiorMama(q, t, ancho) {
+  const W = ancho;
   // Pared con rayas.
   q.fillStyle = '#9e2b35';
-  q.fillRect(0, 0, ANCHO_INT, PISO);
+  q.fillRect(0, 0, W, PISO);
   q.fillStyle = '#b23a44';
-  for (let x = 2; x < ANCHO_INT; x += 6) q.fillRect(x, 0, 2, PISO);
+  for (let x = 2; x < W; x += 6) q.fillRect(x, 0, 2, PISO);
   // Zócalo crema.
   q.fillStyle = '#f1dcc2';
-  q.fillRect(0, PISO - 12, ANCHO_INT, 12);
+  q.fillRect(0, PISO - 12, W, 12);
   q.fillStyle = '#d4b998';
-  q.fillRect(0, PISO - 12, ANCHO_INT, 1);
-  q.fillRect(0, PISO - 1, ANCHO_INT, 1);
+  q.fillRect(0, PISO - 12, W, 1);
+  q.fillRect(0, PISO - 1, W, 1);
 
   // Piso de madera.
   for (let y = PISO; y < ALTO_INT; y += 5) {
     q.fillStyle = (y / 5) % 2 ? '#8a5a3a' : '#94623f';
-    q.fillRect(0, y, ANCHO_INT, 5);
+    q.fillRect(0, y, W, 5);
     q.fillStyle = '#6e452c';
-    q.fillRect(0, y, ANCHO_INT, 1);
-    for (let x = ((y * 7) % 23); x < ANCHO_INT; x += 23) q.fillRect(x, y, 1, 5);
+    q.fillRect(0, y, W, 1);
+    for (let x = ((y * 7) % 23); x < W; x += 23) q.fillRect(x, y, 1, 5);
   }
-  // Alfombra navideña.
+  // Alfombra navideña a lo largo de la sala.
   q.fillStyle = '#2e7a4a';
-  q.fillRect(12, 112, 66, 30);
+  q.fillRect(10, 110, W - 20, 36);
   q.fillStyle = '#c23b3b';
-  q.fillRect(14, 114, 62, 26);
+  q.fillRect(12, 112, W - 24, 32);
   q.fillStyle = '#f1dcc2';
-  for (let x = 16; x < 74; x += 6) {
-    q.fillRect(x, 116, 2, 1);
-    q.fillRect(x + 3, 137, 2, 1);
+  for (let x = 14; x < W - 16; x += 6) {
+    q.fillRect(x, 114, 2, 1);
+    q.fillRect(x + 3, 141, 2, 1);
+  }
+  // Corazones crema en el centro de la alfombra.
+  for (let x = 22; x < W - 20; x += 20) {
+    q.fillRect(x, 126, 2, 1);
+    q.fillRect(x + 3, 126, 2, 1);
+    q.fillRect(x, 127, 5, 1);
+    q.fillRect(x + 1, 128, 3, 1);
+    q.fillRect(x + 2, 129, 1, 1);
   }
 
-  ventana(q, 6, 34, 16, 20, t);
+  ventana(q, 4, 30, 14, 20, t);
+  // Ventanal sobre la mesa.
+  ventana(q, 98, 24, 30, 24, t);
 
   // Chimenea.
+  const cx = 30;
   q.fillStyle = '#8f8a86';
-  q.fillRect(30, 50, 32, PISO - 50);
+  q.fillRect(cx, 50, 32, PISO - 50);
   q.fillStyle = '#a7a29d';
   for (let y = 52; y < PISO; y += 4) {
-    for (let x = 30 + ((y / 4) % 2) * 3; x < 62; x += 6) q.fillRect(x, y, 5, 3);
+    for (let x = cx + ((y / 4) % 2) * 3; x < cx + 32; x += 6) q.fillRect(x, y, 5, 3);
   }
   q.fillStyle = '#5b3a24';
-  q.fillRect(27, 47, 38, 4);
+  q.fillRect(cx - 3, 47, 38, 4);
   q.fillStyle = '#1a1210';
-  q.fillRect(37, 72, 18, PISO - 72);
+  q.fillRect(cx + 7, 72, 18, PISO - 72);
   // Fuego animado.
   const parpadeo = Math.floor(t * 8);
   for (let i = 0; i < 14; i++) {
     const alto = 4 + ((i * 7 + parpadeo * 3) % 7);
     q.fillStyle = i % 3 === 0 ? '#ffd23f' : i % 3 === 1 ? '#ff8a2a' : '#e0402a';
-    q.fillRect(39 + i, PISO - 2 - alto, 1, alto);
+    q.fillRect(cx + 9 + i, PISO - 2 - alto, 1, alto);
   }
   q.fillStyle = '#5b3a24';
-  q.fillRect(39, PISO - 3, 14, 2);
-  brillo(q, 46, PISO - 8, 26, '255,150,60', 0.35 + 0.08 * Math.sin(t * 9));
+  q.fillRect(cx + 9, PISO - 3, 14, 2);
+  brillo(q, cx + 16, PISO - 8, 26, '255,150,60', 0.35 + 0.08 * Math.sin(t * 9));
 
   // Medias colgadas de la repisa, una por cada miembro de la casa.
   ['#d6283a', '#2e8b4a', '#f4f1e6', '#3a78d6', '#ef7fa2'].forEach((color, i) => {
-    const x = 30 + i * 7;
+    const x = cx + i * 7;
     q.fillStyle = '#f4f8fd';
     q.fillRect(x, 51, 4, 2);
     q.fillStyle = color;
     q.fillRect(x, 53, 4, 6);
     q.fillRect(x + 1, 58, 5, 3);
   });
-  guirnalda(q, 27, 64, 45, t, 2);
+  guirnalda(q, cx - 3, cx + 34, 45, t, 2);
+  corona(q, cx + 16, 34);
 
-  // Cuadro con corona sobre la chimenea.
+  // Estrellas de papel colgando del techo, con un leve vaivén.
+  [[70, 14], [142, 18], [160, 12], [84, 10]].forEach(([x, largo], i) => {
+    const vaiven = Math.round(Math.sin(t * 1.5 + i) * 1);
+    q.fillStyle = '#d4b998';
+    q.fillRect(x, 0, 1, largo);
+    q.fillStyle = i % 2 ? '#ffd23f' : '#f4f1e6';
+    const y = largo + 2;
+    q.fillRect(x - 2 + vaiven, y, 5, 1);
+    q.fillRect(x + vaiven, y - 2, 1, 5);
+    q.fillRect(x - 1 + vaiven, y - 1, 3, 3);
+  });
+
+  // Cuadro con un corazón a la derecha.
+  q.fillStyle = '#d9a93a';
+  q.fillRect(150, 34, 18, 16);
+  q.fillStyle = '#f4ead8';
+  q.fillRect(152, 36, 14, 12);
+  q.fillStyle = '#e04a5f';
+  q.fillRect(155, 39, 3, 2);
+  q.fillRect(160, 39, 3, 2);
+  q.fillRect(155, 41, 8, 2);
+  q.fillRect(156, 43, 6, 1);
+  q.fillRect(158, 44, 2, 1);
+
+  // Pila de regalos en el rincón derecho.
+  [
+    [159, 88, 8, 8, '#ffd23f', '#d6283a'],
+    [167, 84, 11, 12, '#3a78d6', '#ffd23f'],
+    [168, 74, 9, 10, '#ef7fa2', '#f4f1e6'],
+  ].forEach(([x, y, w, h, caja, cinta]) => {
+    q.fillStyle = caja;
+    q.fillRect(x, y, w, h);
+    q.fillStyle = cinta;
+    q.fillRect(x + (w >> 1) - 1, y, 2, h);
+    q.fillRect(x, y + (h >> 1) - 1, w, 2);
+    q.fillRect(x + (w >> 1) - 3, y - 2, 2, 2);
+    q.fillRect(x + (w >> 1) + 1, y - 2, 2, 2);
+  });
+
+  arbol(q, 12, PISO + 2, 40, t);
+  guirnalda(q, 0, W, 2, t, 4);
+  mesaMama(q, t);
+}
+
+// Mesa larga servida contra la pared, bajo el ventanal: pavo al centro,
+// tamales, ensalada, pan, frutas, jugo y velas. Queda detrás de la familia.
+function mesaMama(q, t) {
+  const x = 70;
+  const y = 84;
+  const w = 86;
+  q.fillStyle = '#5b3a24';
+  [x + 3, x + 28, x + w - 30, x + w - 5].forEach((px) => q.fillRect(px, y + 8, 2, PISO + 4 - (y + 8)));
+  // Mantel blanco con borde verde y puntas doradas.
+  q.fillStyle = '#f4f1e6';
+  q.fillRect(x, y, w, 8);
   q.fillStyle = '#2e8b4a';
-  for (let a = 0; a < 16; a++) {
-    const ang = (a / 16) * Math.PI * 2;
-    q.fillRect(46 + Math.round(Math.cos(ang) * 6), 34 + Math.round(Math.sin(ang) * 6), 2, 2);
-  }
-  q.fillStyle = '#d6283a';
-  q.fillRect(45, 40, 4, 3);
+  q.fillRect(x, y + 7, w, 2);
+  q.fillStyle = '#e0b54a';
+  for (let i = x + 1; i < x + w; i += 5) q.fillRect(i, y + 9, 1, 1);
 
-  arbol(q, 78, PISO + 2, 36, t);
-  guirnalda(q, 0, ANCHO_INT, 2, t, 4);
+  // Tamales envueltos en hoja.
+  q.fillStyle = '#e8e4dc';
+  q.fillRect(x + 4, y + 2, 14, 3);
+  q.fillStyle = '#5f8f3a';
+  [[5, 0], [10, 0], [7, -2], [13, 0]].forEach(([dx, dy]) => q.fillRect(x + dx, y + dy, 4, 3));
+  q.fillStyle = '#c9b06a';
+  [[6, 1], [11, 1], [8, -1], [14, 1]].forEach(([dx, dy]) => q.fillRect(x + dx, y + dy, 2, 1));
+  // Ensalada.
+  q.fillStyle = '#f4f1e6';
+  q.fillRect(x + 21, y + 1, 9, 4);
+  q.fillStyle = '#4fae5a';
+  q.fillRect(x + 22, y - 1, 7, 2);
+  q.fillStyle = '#e0402a';
+  q.fillRect(x + 23, y - 1, 1, 1);
+  q.fillRect(x + 27, y, 1, 1);
+  // Pavo dorado al centro, en bandeja.
+  q.fillStyle = '#e8e4dc';
+  q.fillRect(x + 33, y + 2, 20, 3);
+  q.fillStyle = '#9a5424';
+  q.fillRect(x + 36, y - 4, 14, 6);
+  q.fillRect(x + 37, y - 5, 12, 1);
+  q.fillStyle = '#c47a3a';
+  q.fillRect(x + 38, y - 4, 7, 2);
+  q.fillStyle = '#f4f1e6';
+  q.fillRect(x + 34, y - 2, 2, 2);
+  q.fillRect(x + 50, y - 2, 2, 2);
+  q.fillStyle = '#4fae5a';
+  q.fillRect(x + 35, y + 1, 2, 1);
+  q.fillRect(x + 49, y + 1, 2, 1);
+  // Pan en canasta.
+  q.fillStyle = '#8a5a2e';
+  q.fillRect(x + 56, y + 1, 9, 4);
+  q.fillStyle = '#e0a85a';
+  q.fillRect(x + 57, y - 1, 3, 2);
+  q.fillRect(x + 61, y - 1, 3, 2);
+  // Frutero.
+  q.fillStyle = '#d8e6f0';
+  q.fillRect(x + 67, y + 1, 8, 4);
+  q.fillStyle = '#e0402a';
+  q.fillRect(x + 68, y - 1, 2, 2);
+  q.fillStyle = '#ffd23f';
+  q.fillRect(x + 70, y - 2, 2, 2);
+  q.fillStyle = '#7a3a8a';
+  q.fillRect(x + 72, y - 1, 2, 2);
+  // Jarra de jugo y vasos.
+  q.fillStyle = '#d8e6f0';
+  q.fillRect(x + 77, y - 5, 5, 8);
+  q.fillStyle = '#ff9a2a';
+  q.fillRect(x + 78, y - 2, 3, 4);
+
+  // Velas.
+  [x + 1, x + 31, x + w - 3].forEach((vx, i) => {
+    q.fillStyle = '#d6283a';
+    q.fillRect(vx, y - 5, 2, 6);
+    q.fillStyle = Math.floor(t * 6 + i) % 2 ? '#ffd23f' : '#ff8a2a';
+    q.fillRect(vx, y - 7, 2, 2);
+    brillo(q, vx + 1, y - 6, 8, '255,200,110', 0.35);
+  });
 }
 
 // ---------------------------------------------------------------------------
