@@ -5,6 +5,7 @@ import { ANCHO, ALTO, PLAZA, CASAS, MENSAJE_PENDIENTE } from './datos.js';
 import { crearProtagonista } from './sprites.js';
 import { crearSpritesFamilia } from './familia.js';
 import { crearEscenaInterior } from './interior.js';
+import { crearAlbum } from './album.js';
 import { crearMusica } from './musica.js';
 import { crearFuegos } from './fuegos.js';
 import {
@@ -321,7 +322,7 @@ let inicioGesto = null;
 let toqueInterior = null;
 
 lienzo.addEventListener('pointerdown', (e) => {
-  if (!portada.hidden || !dialogo.hidden || !carta.hidden || !cartaFinal.hidden) return;
+  if (!portada.hidden || !dialogo.hidden || !carta.hidden || !cartaFinal.hidden || album.abierto()) return;
   const { x, y } = aCoordenadasLogicas(e);
   if (escena === 'interior') {
     // La carta se abre al soltar: si se abriera aquí, el clic que el
@@ -355,7 +356,8 @@ lienzo.addEventListener('pointerup', (e) => {
     toqueInterior = null;
     if (Math.hypot(x - origen.x, y - origen.y) >= UMBRAL_DESLIZ) return;
     const persona = interior.tocar(origen.x, origen.y);
-    if (persona) abrirCarta(interiorCasa, persona);
+    if (persona && persona === interiorCasa.interior.album) abrirAlbum(interiorCasa);
+    else if (persona) abrirCarta(interiorCasa, persona);
     return;
   }
   if (escena !== 'rompecabezas' || !inicioGesto) return;
@@ -462,6 +464,8 @@ const intTitulo = document.getElementById('int-titulo');
 const carta = document.getElementById('carta');
 const cartaNombre = document.getElementById('carta-nombre');
 const cartaTexto = document.getElementById('carta-texto');
+const intAyuda = document.getElementById('int-ayuda');
+const AYUDA_INTERIOR = 'Toca a cada uno para leer su mensaje';
 let interiorCasa = null;
 
 // Las casas que aún no tienen interior siguen mostrando el diálogo simple.
@@ -475,6 +479,8 @@ function entrarACasa(casa) {
   escena = 'interior';
   inicioFundido = tiempo;
   intTitulo.textContent = casa.titulo;
+  intAyuda.textContent = AYUDA_INTERIOR;
+  avisoAlbumDado = false;
   musica.ambiente('interior');
   document.body.classList.add('en-interior');
   panelInt.hidden = false;
@@ -613,7 +619,35 @@ carta.addEventListener('click', (e) => {
   }
 }, true);
 
-document.getElementById('int-salir').addEventListener('click', salirDeCasa);
+// --- Álbum del papá ---------------------------------------------------------------
+
+const album = crearAlbum();
+let avisoAlbumDado = false;
+
+function abrirAlbum(casa) {
+  album.abrir(casa.interior.album, {
+    // El álbum cuenta como visto cuando se abre el sobre con el mensaje.
+    alAbrirSobre: () => {
+      leidos.add(`${casa.id}:${casa.interior.album.id}`);
+      guardarProgreso();
+    },
+  });
+}
+
+// Si se intenta salir de la casa sin haber abierto el álbum, la primera vez
+// la cámara lo busca y se avisa con suavidad; el segundo intento sale.
+function intentarSalir() {
+  const albumCasa = interiorCasa?.interior.album;
+  if (albumCasa && !avisoAlbumDado && !leidos.has(`${interiorCasa.id}:${albumCasa.id}`)) {
+    avisoAlbumDado = true;
+    interior.enfocarAlbum();
+    intAyuda.textContent = 'Antes de irte… hay un álbum esperándote ✨';
+    return;
+  }
+  salirDeCasa();
+}
+
+document.getElementById('int-salir').addEventListener('click', intentarSalir);
 document.getElementById('carta-cerrar').addEventListener('click', cerrarCarta);
 carta.addEventListener('click', (e) => {
   if (e.target === carta) cerrarCarta();
@@ -684,11 +718,15 @@ document.getElementById('reiniciar').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (escena === 'interior' && carta.hidden && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+  if (escena === 'interior' && carta.hidden && !album.abierto() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
     interior.desplazar(e.key === 'ArrowLeft' ? 30 : -30);
     return;
   }
   if (e.key !== 'Escape') return;
+  if (album.abierto()) {
+    album.cerrar();
+    return;
+  }
   if (!cartaFinal.hidden) cerrarFinal();
   else if (!carta.hidden) cerrarCarta();
   else if (!dialogo.hidden) cerrarDialogo();

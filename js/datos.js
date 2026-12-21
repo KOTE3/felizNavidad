@@ -66,7 +66,21 @@ export const CASAS = [
     // del fondo; la familia se para delante en dos filas para verse completa.
     interior: {
       ancho: 180,
-      protagonista: { x: 90, y: 156 },
+      protagonista: { x: 76, y: 156 },
+      // Álbum en memoria del papá: un atril iluminado en el centro de la
+      // sala. Al tocarlo pasan las fotos una a una y al final aparece un
+      // sobre cerrado con el mensaje de la familia. Las fotos se guardan en
+      // fotos/papa/ (rutas relativas a index.html).
+      album: {
+        id: 'album',
+        x: 107,
+        y: 143,
+        // Portada: la tapa del álbum de bebé de Natalia.
+        portada: 'fotos/papa/portada.jpg',
+        fotos: Array.from({ length: 10 }, (_, i) => `fotos/papa/${String(i + 1).padStart(2, '0')}.jpg`),
+        titulo: 'Un mensaje para ti',
+        mensaje: 'Natis, queremos que recuerdes algo: tu papá te amó con todo su corazón. Para él eras "la niña de sus ojos", y ese amor no se fue con él: vive en ti.\n\nEstamos seguros de que estaría muy orgulloso de la mujer que eres, de la nobleza, del gran corazón que tienes y de todo lo que vas a lograr.\n\nCuando lo extrañes, recuerda que su amor y el nuestro siguen contigo, siempre.',
+      },
       personas: [
         // Tío Fercho y Nerea aparecen juntos, de la mano; el mensaje es de él.
         { id: 'ferchoNerea', nombre: 'Tío Fercho', x: 44, y: 120, mensaje: [

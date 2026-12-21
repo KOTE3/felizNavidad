@@ -37,7 +37,7 @@
     <section id="panel-int" hidden>
       <header>
         <h2 id="int-titulo"></h2>
-        <p class="ayuda">Toca a cada uno para leer su mensaje</p>
+        <p id="int-ayuda" class="ayuda">Toca a cada uno para leer su mensaje</p>
       </header>
       <button id="int-salir" type="button">Salir</button>
     </section>
@@ -70,6 +70,34 @@
       <h2 id="carta-nombre"></h2>
       <div id="carta-texto"></div>
       <button id="carta-cerrar" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="album" role="dialog" aria-modal="true" aria-label="Álbum de fotos" hidden>
+    <button id="album-cerrar" class="album-x" type="button" aria-label="Cerrar el álbum">✕</button>
+    <div id="album-portada" class="album-portada">
+      <img id="album-portada-img" class="album-tapa" alt="" hidden>
+      <div class="album-dedicatoria">
+        <p class="album-adorno" aria-hidden="true">✦ ♥ ✦</p>
+        <h2>Para Natis</h2>
+        <p>con todo nuestro amor</p>
+      </div>
+    </div>
+    <figure id="album-foto" class="album-foto" hidden>
+      <img id="album-img" alt="">
+      <figcaption id="album-pie"></figcaption>
+    </figure>
+    <div id="album-puntos" class="album-puntos" aria-hidden="true"></div>
+    <button id="album-sobre" class="album-sobre" type="button" hidden>
+      <span class="sobre-cuerpo" aria-hidden="true"></span>
+      <span class="sobre-solapa" aria-hidden="true"></span>
+      <span class="sobre-sello" aria-hidden="true">♥</span>
+      <span class="sobre-texto">Toca para abrir</span>
+    </button>
+    <div id="album-carta" class="tarjeta album-carta" hidden>
+      <h2 id="album-titulo"></h2>
+      <p id="album-mensaje"></p>
+      <button id="album-fin" type="button">Cerrar</button>
     </div>
   </div>
 
