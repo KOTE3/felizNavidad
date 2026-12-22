@@ -74,28 +74,6 @@ button {
   cursor: pointer;
 }
 
-#hud {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: 8px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  pointer-events: none;
-}
-
-#reiniciar {
-  pointer-events: auto;
-  width: 36px;
-  height: 36px;
-  border: 2px solid rgba(255, 244, 224, 0.25);
-  border-radius: 6px;
-  background: rgba(14, 20, 44, 0.8);
-  color: var(--crema);
-  font-size: 18px;
-}
-
 /* Panel del rompecabezas: texto arriba y botones abajo, dejando libre la
    franja central donde el lienzo dibuja el tablero. Solo los botones
    capturan toques; el resto los deja pasar al lienzo. */
@@ -578,13 +556,6 @@ button {
   margin: 0 0 12px;
 }
 
-.tarjeta small {
-  display: block;
-  margin-top: 12px;
-  font-size: 13px;
-  opacity: 0.6;
-}
-
 .tarjeta button {
   min-height: 44px;
   padding: 8px 20px;
@@ -602,8 +573,7 @@ button {
   box-shadow: 0 1px 0 var(--rojo-oscuro);
 }
 
-.tarjeta button:focus-visible,
-#reiniciar:focus-visible {
+.tarjeta button:focus-visible {
   outline: 3px solid var(--oro);
   outline-offset: 2px;
 }

@@ -90,6 +90,21 @@ function guardarProgreso() {
   guardarConjunto(CLAVE_LEIDOS, leidos);
 }
 
+// Reinicio para pruebas: abrir el juego con ?reiniciar en la dirección borra
+// el progreso guardado antes de leerlo, y luego quita el parámetro para que
+// recargar la página no vuelva a borrarlo. No tiene ningún control visible.
+const parametros = new URLSearchParams(location.search);
+if (parametros.has('reiniciar')) {
+  try {
+    [CLAVE_PROGRESO, CLAVE_RESUELTOS, CLAVE_LEIDOS, CLAVE_FINAL].forEach((clave) => localStorage.removeItem(clave));
+  } catch {
+    /* sin almacenamiento disponible */
+  }
+  parametros.delete('reiniciar');
+  const busqueda = parametros.toString();
+  history.replaceState(null, '', location.pathname + (busqueda ? `?${busqueda}` : '') + location.hash);
+}
+
 const visitadas = leerConjunto(CLAVE_PROGRESO);
 const resueltos = leerConjunto(CLAVE_RESUELTOS);
 // Mensajes ya abiertos, con clave 'casa:persona'.
@@ -318,10 +333,24 @@ const UMBRAL_DESLIZ = 10;
 let inicioGesto = null;
 let toqueInterior = null;
 
+// Margen, en píxeles de pantalla, alrededor del botón Salir dentro del cual
+// un toque se considera dirigido al botón y no a la escena.
+const MARGEN_SALIR = 28;
+
+function cercaDeSalir(e) {
+  const r = document.getElementById('int-salir').getBoundingClientRect();
+  return e.clientX >= r.left - MARGEN_SALIR && e.clientX <= r.right + MARGEN_SALIR
+    && e.clientY >= r.top - MARGEN_SALIR && e.clientY <= r.bottom + MARGEN_SALIR;
+}
+
 lienzo.addEventListener('pointerdown', (e) => {
   if (!portada.hidden || !dialogo.hidden || !carta.hidden || !cartaFinal.hidden || album.abierto()) return;
   const { x, y } = aCoordenadasLogicas(e);
   if (escena === 'interior') {
+    // Los navegadores móviles corrigen los toques cercanos a un botón y le
+    // envían el clic, aunque el lienzo reciba el mismo toque: un toque junto
+    // a Salir abriría a la vez la carta de quien esté detrás. Se ignora.
+    if (cercaDeSalir(e)) return;
     // La carta se abre al soltar: si se abriera aquí, el clic que el
     // navegador genera al levantar el dedo caería sobre el fondo de la
     // carta y la cerraría de inmediato.
@@ -400,7 +429,6 @@ const portada = document.getElementById('portada');
 const dialogo = document.getElementById('dialogo');
 const dlgTitulo = document.getElementById('dlg-titulo');
 const dlgMiembros = document.getElementById('dlg-miembros');
-const hud = document.getElementById('hud');
 const panelRq = document.getElementById('panel-rq');
 const rqNivel = document.getElementById('rq-nivel');
 const rqTitulo = document.getElementById('rq-titulo');
@@ -438,7 +466,6 @@ function abrirRompecabezas(casa) {
   escena = 'rompecabezas';
   document.body.classList.add('en-rompecabezas');
   panelRq.hidden = false;
-  hud.hidden = true;
 }
 
 function cerrarRompecabezas() {
@@ -447,7 +474,6 @@ function cerrarRompecabezas() {
   rompecabezas = null;
   casaRompecabezas = null;
   panelRq.hidden = true;
-  hud.hidden = false;
 }
 
 // --- Interior de las casas ----------------------------------------------------
@@ -477,7 +503,6 @@ function entrarACasa(casa) {
   musica.ambiente('interior');
   document.body.classList.add('en-interior');
   panelInt.hidden = false;
-  hud.hidden = true;
 }
 
 function salirDeCasa() {
@@ -488,7 +513,6 @@ function salirDeCasa() {
   musica.ambiente('afuera');
   document.body.classList.remove('en-interior');
   panelInt.hidden = true;
-  hud.hidden = false;
   // La celebración empieza al salir de la última casa, sea cual sea el orden.
   if (visitadas.size === CASAS.length && !finalVisto) celebrar();
 }
@@ -627,6 +651,9 @@ function abrirAlbum(casa) {
 // Si se intenta salir de la casa sin haber abierto el álbum, la primera vez
 // la cámara lo busca y se avisa con suavidad; el segundo intento sale.
 function intentarSalir() {
+  // Si el mismo toque alcanzó a abrir una carta, se cierra: la intención
+  // era el botón.
+  if (!carta.hidden && performance.now() - cartaAbiertaEn < PROTECCION_CIERRE_MS * 2) cerrarCarta();
   const albumCasa = interiorCasa?.interior.album;
   if (albumCasa && !avisoAlbumDado && !leidos.has(`${interiorCasa.id}:${albumCasa.id}`)) {
     avisoAlbumDado = true;
@@ -677,23 +704,6 @@ document.getElementById('dlg-volver').addEventListener('click', () => {
 });
 
 document.getElementById('dlg-quedarse').addEventListener('click', cerrarDialogo);
-
-document.getElementById('reiniciar').addEventListener('click', () => {
-  visitadas.clear();
-  resueltos.clear();
-  leidos.clear();
-  encendidoDesde.clear();
-  guardarProgreso();
-  clearTimeout(temporizadorFinal);
-  finalVisto = false;
-  guardarBandera(CLAVE_FINAL, false);
-  inicioCelebracion = null;
-  document.body.classList.remove('en-celebracion');
-  fuegos.detener();
-  cartaFinal.hidden = true;
-  // El personaje vuelve a la plaza para que el estado sea el de una partida nueva.
-  Object.assign(pj, { x: PLAZA.x, y: PLAZA.y, dir: 'abajo', ruta: [], destino: null, en: null });
-});
 
 document.addEventListener('keydown', (e) => {
   if (escena === 'interior' && carta.hidden && !album.abierto() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {

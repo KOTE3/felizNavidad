@@ -12,11 +12,13 @@ python -m http.server 5173
 
 Luego abrir `http://localhost:5173`.
 
+Para empezar una partida desde cero, abrir la dirección con `?reiniciar` (por ejemplo `http://localhost:5173/?reiniciar`): se borra el progreso guardado en el navegador y el parámetro se elimina de la dirección.
+
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Estructura de la página e interfaz (portada, pista, diálogos). |
+| `index.html` | Estructura de la página e interfaz (portada, cartas, álbum y mensaje final). |
 | `css/estilos.css` | Estilos de la interfaz. |
 | `js/datos.js` | Casas, familias, caminos y decoración. Aquí se editan nombres y textos. |
 | `js/sprites.js` | Sprites en pixel art definidos como mapas de caracteres. |
@@ -30,8 +32,10 @@ Luego abrir `http://localhost:5173`.
 | `js/familia.js` | Sprites de los familiares en pixel art. |
 | `js/interiores.js` | Decorado navideño del interior de cada casa. |
 | `js/interior.js` | Escena del interior: familiares animados, detección de toques y marca de mensajes leídos. |
+| `js/album.js` | Álbum de fotos en memoria del papá: portada, fotos en secuencia y sobre sellado con el mensaje. |
 | `js/fuegos.js` | Fuegos artificiales de la celebración final, lanzados desde las tres casas. |
 | `js/musica.js` | Música de fondo en bucle con volumen según el ambiente (más bajo dentro de las casas). |
+| `fotos/papa/` | Fotos del álbum, reducidas y sin metadatos. |
 | `musica/` | Canciones de fondo: `miBurritoSabanero.m4a`, `losPecesEnElRio.m4a` y `antonTiruriruriru.m4a`, en ese orden. |
 
 ## Estado
@@ -40,7 +44,8 @@ Luego abrir `http://localhost:5173`.
 - [x] Rompecabezas de luces (casa de la familia de mamá).
 - [x] Rompecabezas de hielo (casa de la familia de papá).
 - [x] Rompecabezas de regalos deslizantes (casa del novio).
-- [x] Interiores de las tres casas.
+- [x] Interiores de las tres casas (las de las familias de mamá y papá, con cámara desplazable).
+- [x] Álbum en memoria del papá y cajita de mensajes de Tía Karol.
 - [ ] Mensajes de cada familiar (en `js/datos.js`, campo `mensaje`).
 - [x] Celebración final: fuegos artificiales al salir de la última casa y mensaje de cierre.
 - [ ] Publicación en GitHub Pages.
