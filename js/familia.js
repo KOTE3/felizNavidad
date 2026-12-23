@@ -1,6 +1,5 @@
 // Sprites de los familiares, de frente, dibujados a partir de fotografías de
-// referencia. Todos miden 12 px de ancho (las parejas, 24); la altura varía
-// según la edad.
+// referencia. Todos miden 12 px de ancho; la altura varía según la edad.
 // Claves de paleta compartidas:
 //   h/H cabello y sombra o canas · s piel · y cejas · e ojos · o boca
 //   w dientes · m mejillas · g barba · t/T prenda superior y sombra
@@ -142,7 +141,8 @@ export const FAMILIA = {
   },
 
   // Casa de la familia de papá -------------------------------------------------
-  // Pelo ondulado a los hombros, aretes dorados y vestido rosado.
+  // Pelo ondulado a los hombros, aretes dorados y vestido rosado. Su mano
+  // derecha llega al borde del sprite para tomar la de Fercho.
   nerea: {
     paleta: {
       ...BASE, h: '#3a2620', s: '#ecc4a4', y: '#3a2620', a: '#d9a93a',
@@ -222,34 +222,6 @@ export const FAMILIA = {
       '..tttttttt..',
       '..pppppppp..',
       '..ppp..ppp..',
-      '..ppp..ppp..',
-      '..bbb..bbb..',
-    ],
-  },
-  // Pelo oscuro despeinado, barba y saco verde azulado.
-  tioNere: {
-    paleta: {
-      ...BASE, h: '#241a16', s: '#d0a07a', y: '#241a16', g: '#2a1f1a',
-      t: '#2f6f7a', T: '#24565e', p: '#3a3d45', b: '#2a2a2a',
-    },
-    filas: [
-      '..hhhhhhh...',
-      '.hhhhhhhhh..',
-      '.hhhhhhhhhh.',
-      '..hssssssh..',
-      '..syyssyys..',
-      '.sssessesss.',
-      '..ssessess..',
-      '..gsowwosg..',
-      '..ggsoosgg..',
-      '...gggggg...',
-      '....ssss....',
-      '.tttttttttt.',
-      'tttttttttttt',
-      'tTttttttttTt',
-      'tTttttttttTt',
-      'ssttttttttss',
-      '..pppppppp..',
       '..ppp..ppp..',
       '..bbb..bbb..',
     ],
@@ -463,26 +435,8 @@ export const FAMILIA = {
   },
 };
 
-// Parejas que aparecen juntas en un solo sprite (izquierda, derecha). Las
-// manos de ambos quedan en la misma fila y se tocan en el borde común.
-const PAREJAS = {
-  ferchoNerea: ['nerea', 'fercho'],
-};
-
-function unirPareja(izq, der) {
-  const lienzo = document.createElement('canvas');
-  lienzo.width = izq.width + der.width;
-  lienzo.height = Math.max(izq.height, der.height);
-  const q = lienzo.getContext('2d');
-  q.drawImage(izq, 0, lienzo.height - izq.height);
-  q.drawImage(der, izq.width, lienzo.height - der.height);
-  return lienzo;
-}
-
 export function crearSpritesFamilia() {
-  const sprites = Object.fromEntries(
+  return Object.fromEntries(
     Object.entries(FAMILIA).map(([id, { filas, paleta }]) => [id, crearSprite(filas, paleta)]),
   );
-  for (const [id, [izq, der]] of Object.entries(PAREJAS)) sprites[id] = unirPareja(sprites[izq], sprites[der]);
-  return sprites;
 }

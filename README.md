@@ -36,7 +36,7 @@ Para empezar una partida desde cero, abrir la dirección con `?reiniciar` (por e
 | `js/fuegos.js` | Fuegos artificiales de la celebración final, lanzados desde las tres casas. |
 | `js/musica.js` | Música de fondo en bucle con volumen según el ambiente (más bajo dentro de las casas). |
 | `fotos/papa/` | Fotos del álbum, reducidas y sin metadatos. |
-| `musica/` | Canciones de fondo: `miBurritoSabanero.m4a`, `losPecesEnElRio.m4a` y `antonTiruriruriru.m4a`, en ese orden. |
+| `musica/` | Canciones de fondo: `miBurritoSabanero.m4a`, `losPecesEnElRio.m4a`, `antonTiruriruriru.m4a` y `campanaSobreCampana.m4a`, en ese orden. |
 
 ## Estado
 

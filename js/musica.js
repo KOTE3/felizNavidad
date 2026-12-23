@@ -10,6 +10,7 @@ const LISTA = [
   'musica/miBurritoSabanero.m4a',
   'musica/losPecesEnElRio.m4a',
   'musica/antonTiruriruriru.m4a',
+  'musica/campanaSobreCampana.m4a',
 ];
 
 const VOLUMENES = {

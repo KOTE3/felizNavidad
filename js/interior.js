@@ -48,7 +48,7 @@ export function crearEscenaInterior({ casa, spritesFamilia, protagonista, leidos
     // Respiración: el cuerpo baja un píxel entero mientras los pies quedan
     // fijos. Se copian franjas sin escalar; escalar el sprite a una altura
     // fraccionaria lo remuestrearía y dejaría píxeles semitransparentes.
-    const respiro = Math.floor(tiempo * 1.6 + indice * 0.37) % 2;
+    const respiro = Math.floor(tiempo * 1.6 + (persona.compas ?? indice) * 0.37) % 2;
     const y = persona.y - alturaSalto(persona.id);
     const x = persona.x - (sprite.width >> 1);
     const pies = 3;
@@ -193,12 +193,13 @@ export function crearEscenaInterior({ casa, spritesFamilia, protagonista, leidos
     },
 
     // Devuelve la persona en el punto tocado (coordenadas del pueblo), dando
-    // prioridad a quien está más adelante.
+    // prioridad a quien está más adelante y, en la misma fila, a quien
+    // quede más cerca del toque.
     tocar(x, y) {
       const ix = x / ESCALA + Math.round(camara);
       const iy = y / ESCALA;
       if (album && Math.abs(ix - album.x) <= 10 && iy >= album.y - 34 && iy <= album.y + 3) return album;
-      const candidatas = [...personas].sort((a, b) => b.y - a.y);
+      const candidatas = [...personas].sort((a, b) => b.y - a.y || Math.abs(ix - a.x) - Math.abs(ix - b.x));
       return candidatas.find((persona) => {
         const sprite = spritesFamilia[persona.id];
         const medio = (sprite.width >> 1) + 2;

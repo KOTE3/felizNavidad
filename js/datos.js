@@ -85,15 +85,21 @@ export const CASAS = [
         mensaje: 'Natis, queremos que recuerdes algo: tu papá te amó con todo su corazón. Para él eras "la niña de sus ojos", y ese amor no se fue con él: vive en ti.\n\nEstamos seguros de que estaría muy orgulloso de la mujer que eres, de la nobleza, del gran corazón que tienes y de todo lo que vas a lograr.\n\nCuando lo extrañes, recuerda que su amor y el nuestro siguen contigo, siempre.',
       },
       personas: [
-        // Tío Fercho y Nerea aparecen juntos, de la mano; el mensaje es de él.
-        { id: 'ferchoNerea', nombre: 'Tío Fercho', x: 44, y: 120, mensaje: [
+        // Tía Nere y Tío Fercho están de la mano: van a 12 px (el ancho de un
+        // sprite) y comparten compás de respiración para que no se suelten.
+        { id: 'nerea', nombre: 'Tía Nere', x: 38, y: 120, compas: 0, mensaje: [
+          'Hola Natica,',
+          'Te mando muchos abracitos desde Gran Canaria, al sol 😊',
+          'Tu tía siempre te tiene presente y te queremos mucho. ¡Disfruta la sorpresa! 🥰',
+        ].join('\n\n') },
+        { id: 'fercho', nombre: 'Tío Fercho', x: 50, y: 120, compas: 0, mensaje: [
           'Hola Natica, aquí su Tío Fercho. Tenemos la oportunidad de enviarle un mensajito y yo por mi parte quiero expresarle lo mucho que usted es y ha sido para la familia Legarda Garzón. Llegaste a nuestras vidas de sorpresa, pero qué sorpresa más linda la que nos diste. Eras muy linda cuando pequeñita (ahora más, que quede claro), y nos dabas mucha alegría en nuestros días; siempre estábamos felices de tenerla en nuestra casa.',
           'Recuerdo que le pedíamos el carro al abuelo para ir por usted y su mamá, y poder pasar tiempo con ustedes en casa. Hubo una época, de pequeñita, en que también era muy lindo verla porque era un retrato de la mamá Tere, muy linda.',
           'Usted, mamita, fue la primera en llegar a nuestras vidas: convirtió a mis papás en abuelos, y a nosotros también nos convirtió en tíos. Desde allí, mamita, nos cambió la vida y empezamos a vivirla de manera diferente. Teníamos una pequeñita en nuestra casa que nos daba luz, alegría y amor. Mil historias y recuerdos a través de los años, que se han quedado en nuestros corazones como un tesoro preciado.',
           'Ahora de grande no es distinto, sigues llenando nuestra vida de amor. Aunque vivimos lejos, y muchas veces me siento mal de no estar allí, el estar lejos no quita que siempre esté cerca de corazón, ya que mi ser y mi vida giran alrededor de todos ustedes.',
           'La vida nos premió con su existencia, y mija, de corazón le deseo lo mejor. Mientras Dios lo permita estaremos junto a usted, y usted es lo más bonito que mi hermano nos dejó aquí en la tierra. Lo es todo para nosotros, mamita, y siempre estaremos todos aquí para lo que necesite. Es y será nuestra luz. La queremos mucho, mija.',
         ].join('\n\n') },
-        { id: 'abuela', nombre: 'Abuela', x: 74, y: 120, mensaje: [
+        { id: 'abuela', nombre: 'Abuelita Tere', x: 74, y: 120, mensaje: [
           'Nática de mi vida, sabe que siempre será nuestra chiquita.',
           'Usted es una personita muy especial en nuestras vidas y me siento muy orgullosa de todo lo que ha logrado; siempre será un pedacito de mi corazón.',
           'La amo, bendiciones mijita.',
@@ -105,11 +111,6 @@ export const CASAS = [
           'Has vivido muchas cosas, muchos procesos, y en cada etapa has demostrado una fuerza y una bondad que me llenan de admiración. Me enorgullece ver la persona que eres: alguien con un corazón enorme, con sueños grandes y con una luz propia que ilumina a quienes te rodeamos.',
           'Te quiero con todo mi corazón, y deseo que nunca dudes de lo valiosa que eres. Confía en ti, persigue lo que te haga feliz. Aquí estaremos para cuando nos necesites, en todo y para todo.',
           'Con todo mi amor y mi orgullo.',
-        ].join('\n\n') },
-        { id: 'tioNere', nombre: 'Tío Nere', x: 140, y: 120, mensaje: [
-          'Hola Natica,',
-          'Te mando muchos abracitos desde Gran Canaria, al sol 😊',
-          'Tu tío siempre te tiene presente y te queremos mucho. ¡Disfruta la sorpresa! 🥰',
         ].join('\n\n') },
         // Tía Karol guarda varios mensajes en una cajita: la carta muestra
         // primero los títulos y luego el mensaje elegido.
