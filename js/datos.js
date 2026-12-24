@@ -147,8 +147,18 @@ export const CASAS = [
     interior: {
       protagonista: { x: 45, y: 154 },
       personas: [
-        { id: 'sebastian', nombre: 'Sebastián', x: 36, y: 124, mensaje: '' },
-        { id: 'mamaNovio', nombre: 'Olena', x: 56, y: 124, mensaje: '' },
+        { id: 'sebastian', nombre: 'Sebastián', x: 36, y: 124, mensaje: [
+          'Hola mi amor. Te amo mucho, mi amorcito.',
+          'Sé lo duro que es lo que pasas ahora, pero o em gi, tú eres dura, aunque te quejes, aunque llores, y es lo que amo mucho de ti.',
+          'Eres un mundo entero para mí: siempre me cuidas, siempre me das mucho cariño, atención y amor, y es lo que yo quiero darte a ti.',
+          'Siempre te extraño, y muchisisisisisisímo ahora mismo que lees esto.',
+          'TE AMO MI AMOR, ME HACES FELIZ.',
+        ].join('\n\n') },
+        { id: 'mamaNovio', nombre: 'Olena', x: 56, y: 124, mensaje: [
+          'Hola, mi querida niña. Primero que todo, ¡feliz Navidad!',
+          'Natalia, yo te quiero mucho y quiero que sepas que siempre te puedes apoyar en mí.',
+          'Espero que te estés recuperando bien, y te espero aquí de vuelta para cuidarte.',
+        ].join('\n\n') },
       ],
     },
   },

@@ -195,6 +195,7 @@ button {
 }
 
 #carta-texto {
+  margin-bottom: 16px;
   font-size: 17px;
   line-height: 1.35;
   white-space: pre-line;
